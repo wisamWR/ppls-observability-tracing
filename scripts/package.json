@@ -1,0 +1,14 @@
+{
+  "name": "@ppls/scripts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Smoke tests, load test and latency analysis scripts.",
+  "type": "module",
+  "scripts": {
+    "smoke:telemetry": "tsx --conditions=source smoke-telemetry.ts"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "1.10.0",
+    "@ppls/shared": "0.1.0"
+  }
+}

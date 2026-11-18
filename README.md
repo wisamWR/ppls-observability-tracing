@@ -3,7 +3,7 @@
 Tugas Mandiri — Pengembangan Perangkat Lunak Scalable (PACS262521)
 Mohammad Wisam Wiraghina
 
-> **Status:** tahap T2 selesai (infrastruktur lokal: Kafka, inisialisasi topik, Jaeger v2). Kode layanan belum diimplementasikan.
+> **Status:** tahap T3 selesai (modul `shared`: telemetri, logger, *carrier* Kafka, *factory* Kafka, konfigurasi). Kode layanan belum diimplementasikan.
 
 ## Ringkasan
 
@@ -24,7 +24,7 @@ POST /orders                     SERVER    order-service
 | HTTP | Express 5 |
 | Broker | Apache Kafka 4.x (KRaft) |
 | Client Kafka | `@confluentinc/kafka-javascript` |
-| Tracing | OpenTelemetry JS SDK (instrumentasi manual) → OTLP gRPC |
+| Tracing | OpenTelemetry JS SDK 3.x (`@opentelemetry/sdk-trace`, instrumentasi manual) → OTLP gRPC |
 | Backend tracing | Jaeger v2 |
 | Logging | pino (JSON, `trace_id`/`span_id` otomatis) |
 | Deployment | Docker Compose (lokal) → EC2 AWS Academy Learner Lab |
@@ -34,10 +34,12 @@ POST /orders                     SERVER    order-service
 | Path | Isi | Status |
 |---|---|---|
 | `package.json`, `tsconfig*.json`, `eslint.config.js` | Konfigurasi *npm workspaces*, TypeScript (*project references*), dan ESLint | Selesai (T1) |
-| `packages/shared/`, `services/*/` | Kerangka paket bersama dan kedua layanan | Kerangka (T1) |
+| `packages/shared/` | Modul bersama: telemetri, logger, *carrier* dan *factory* Kafka, konfigurasi | Selesai (T3) |
+| `services/*/` | Kerangka kedua layanan | Kerangka (T1) |
 | `infra/docker-compose.yml` | Kafka (KRaft), `kafka-init`, Jaeger v2, Kafka UI (profil `ui`) | Selesai (T2) |
 | `infra/.env.example` | Contoh seluruh *environment variable* aplikasi | Selesai (T2) |
-| `scripts/`, `deploy/` | Skrip uji dan *deployment* | Belum dibuat |
+| `scripts/` | *Workspace* skrip; saat ini berisi `smoke-telemetry.ts` | Sebagian (T3) |
+| `deploy/` | Skrip *deployment* EC2 | Belum dibuat |
 
 ## Prasyarat
 
@@ -80,6 +82,31 @@ docker compose -f infra/docker-compose.yml logs kafka-init
 API *query* Jaeger v2 berada di jalur `/api/v3/` (misalnya `http://localhost:16686/api/v3/services`); jalur lama `/api/services` milik Jaeger v1 mengembalikan 404. Untuk menghentikan seluruh layanan, gunakan `docker compose -f infra/docker-compose.yml down`. Karena data Kafka dan Jaeger tidak disimpan di *volume*, perintah ini juga menghapus seluruh pesan dan *trace*.
 
 Berkas `infra/.env.example` memuat seluruh *environment variable* aplikasi beserta nilai bawaannya.
+
+## Modul Bersama (`packages/shared`)
+
+| Berkas | Isi |
+|---|---|
+| `telemetry.ts` | `initTelemetry()`: `Resource` (`service.name`, `service.version`, `deployment.environment.name`), `TracerProvider` + `BatchSpanProcessor` + OTLP gRPC *exporter*, `W3CTraceContextPropagator`, `AsyncLocalStorageContextManager` |
+| `logger.ts` | pino JSON dengan `mixin` yang mengambil `trace_id`, `span_id`, dan `trace_flags` dari *span* aktif |
+| `kafka-carrier.ts` | `kafkaHeaderSetter` / `kafkaHeaderGetter` (konversi `Buffer` ↔ `string`) |
+| `kafka-client.ts` | *Factory* `Kafka`, *producer* (`acks=-1`), dan *consumer* (`autoCommit: false`, `fromBeginning: true`); log *client* Kafka diteruskan ke pino |
+| `config.ts` | Pembacaan dan validasi *environment variable*; nilai tidak valid menghasilkan `ConfigError` |
+| `semconv.ts` | Nama atribut *span*; atribut *messaging* mengikuti *semantic conventions* 1.45 (`kafka.offset`, `kafka.message.key`) |
+| `shutdown.ts` | Penanganan `SIGINT`/`SIGTERM`; *hook* dijalankan terbalik sehingga `provider.shutdown()` berjalan paling akhir |
+
+Paket OpenTelemetry memakai SDK 3.x. Pada versi ini `@opentelemetry/sdk-trace-node` dan `@opentelemetry/sdk-trace-base` sudah *deprecated* dan digantikan oleh `@opentelemetry/sdk-trace` (kelas `TracerProvider`, *span processor* diberikan lewat opsi konstruktor).
+
+### Uji asap telemetri
+
+Dengan infrastruktur berjalan, perintah berikut membuat dua *span*, menguji *inject*/*extract* melalui *header* bertipe `Buffer`, lalu memeriksa hasilnya melalui API Jaeger:
+
+```
+npm run smoke:telemetry -- order-service
+npm run smoke:telemetry -- notification-service
+```
+
+Keluaran yang diharapkan adalah tiga baris `PASS` dan kode keluar 0. Layanan yang diuji kemudian muncul pada daftar *Service* di Jaeger UI.
 
 ## Rencana Menjalankan (setelah implementasi)
 

@@ -3,6 +3,7 @@
   "references": [
     { "path": "packages/shared" },
     { "path": "services/order-service" },
-    { "path": "services/notification-service" }
+    { "path": "services/notification-service" },
+    { "path": "scripts" }
   ]
 }

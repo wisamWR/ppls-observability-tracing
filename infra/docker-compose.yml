@@ -1,0 +1,96 @@
+# Local infrastructure: Kafka (KRaft, single node), topic initialisation and Jaeger v2.
+#
+#   docker compose -f infra/docker-compose.yml up -d                 # kafka, kafka-init, jaeger
+#   docker compose -f infra/docker-compose.yml --profile ui up -d    # + kafka-ui on :8080
+#
+# The order/notification services run on the host during local development
+# (npm run dev -w ...). The "app" profile that containerises them for EC2 is
+# added in stage T8.
+
+name: ppls-tracing
+
+services:
+  kafka:
+    image: apache/kafka:4.3.2
+    hostname: kafka
+    ports:
+      - "9092:9092"
+    environment:
+      # KRaft single node: this process is both broker and controller.
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      # PLAINTEXT       -> containers on the Docker network (kafka:29092)
+      # PLAINTEXT_HOST  -> processes on the host (localhost:9092)
+      # CONTROLLER      -> internal KRaft quorum
+      KAFKA_LISTENERS: PLAINTEXT://:29092,PLAINTEXT_HOST://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      # Topics are created explicitly by kafka-init.
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      # Single broker: internal topics cannot be replicated.
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_SHARE_COORDINATOR_STATE_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_SHARE_COORDINATOR_STATE_TOPIC_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx512m"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 15s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  kafka-init:
+    image: apache/kafka:4.3.2
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        set -euo pipefail
+        BIN=/opt/kafka/bin
+        BOOTSTRAP=kafka:29092
+        # orders.created: 3 partitions, retention 1 day
+        $$BIN/kafka-topics.sh --bootstrap-server $$BOOTSTRAP --create --if-not-exists \
+          --topic orders.created --partitions 3 --replication-factor 1 \
+          --config retention.ms=86400000
+        # orders.created.dlq: 1 partition, retention 7 days
+        $$BIN/kafka-topics.sh --bootstrap-server $$BOOTSTRAP --create --if-not-exists \
+          --topic orders.created.dlq --partitions 1 --replication-factor 1 \
+          --config retention.ms=604800000
+        $$BIN/kafka-topics.sh --bootstrap-server $$BOOTSTRAP --describe --exclude-internal
+        echo "kafka-init: topics ready"
+    restart: "no"
+
+  jaeger:
+    # Jaeger v2 (OpenTelemetry Collector based). The default all-in-one config
+    # uses in-memory storage and accepts OTLP on 4317 (gRPC) and 4318 (HTTP).
+    image: cr.jaegertracing.io/jaegertracing/jaeger:2.23.0
+    ports:
+      - "16686:16686" # Jaeger UI and query API
+      - "4317:4317"   # OTLP gRPC
+      - "4318:4318"   # OTLP HTTP
+    restart: unless-stopped
+
+  kafka-ui:
+    image: kafbat/kafka-ui:v1.5.0
+    profiles: ["ui"]
+    depends_on:
+      kafka:
+        condition: service_healthy
+    ports:
+      # Override with KAFKA_UI_PORT when host port 8080 is already taken.
+      - "${KAFKA_UI_PORT:-8080}:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+    restart: unless-stopped

@@ -3,7 +3,7 @@
 Tugas Mandiri — Pengembangan Perangkat Lunak Scalable (PACS262521)
 Mohammad Wisam Wiraghina
 
-> **Status:** tahap T1 selesai (kerangka *npm workspaces*, TypeScript, ESLint). Kode layanan belum diimplementasikan.
+> **Status:** tahap T2 selesai (infrastruktur lokal: Kafka, inisialisasi topik, Jaeger v2). Kode layanan belum diimplementasikan.
 
 ## Ringkasan
 
@@ -35,7 +35,9 @@ POST /orders                     SERVER    order-service
 |---|---|---|
 | `package.json`, `tsconfig*.json`, `eslint.config.js` | Konfigurasi *npm workspaces*, TypeScript (*project references*), dan ESLint | Selesai (T1) |
 | `packages/shared/`, `services/*/` | Kerangka paket bersama dan kedua layanan | Kerangka (T1) |
-| `infra/`, `scripts/`, `deploy/` | Infrastruktur, skrip uji, dan *deployment* | Belum dibuat |
+| `infra/docker-compose.yml` | Kafka (KRaft), `kafka-init`, Jaeger v2, Kafka UI (profil `ui`) | Selesai (T2) |
+| `infra/.env.example` | Contoh seluruh *environment variable* aplikasi | Selesai (T2) |
+| `scripts/`, `deploy/` | Skrip uji dan *deployment* | Belum dibuat |
 
 ## Prasyarat
 
@@ -55,6 +57,29 @@ npm run lint       # ESLint, termasuk larangan impor instrumentasi otomatis
 ```
 
 Saat pengembangan, `npm run dev -w services/<nama-layanan>` menjalankan kode sumber TypeScript secara langsung dengan `tsx`. Opsi `--conditions=source` membuat impor `@ppls/shared` diarahkan ke `packages/shared/src`, sehingga paket bersama tidak perlu di-*build* terlebih dahulu.
+
+## Infrastruktur Lokal
+
+| Layanan | Image | Port *host* | Keterangan |
+|---|---|---|---|
+| `kafka` | `apache/kafka:4.3.2` | 9092 | KRaft satu *node*, heap `-Xms256m -Xmx512m`, pembuatan topik otomatis nonaktif |
+| `kafka-init` | `apache/kafka:4.3.2` | — | Membuat `orders.created` (3 partisi, retensi 1 hari) dan `orders.created.dlq` (1 partisi, retensi 7 hari), lalu berhenti |
+| `jaeger` | `cr.jaegertracing.io/jaegertracing/jaeger:2.23.0` | 16686, 4317, 4318 | Penyimpanan *in-memory*; OTLP gRPC/HTTP |
+| `kafka-ui` (profil `ui`) | `kafbat/kafka-ui:v1.5.0` | 8080 | Opsional |
+
+Menjalankan dan memeriksa (PowerShell maupun bash):
+
+```
+docker compose -f infra/docker-compose.yml up -d
+docker compose -f infra/docker-compose.yml ps -a
+docker compose -f infra/docker-compose.yml logs kafka-init
+```
+
+`kafka` harus berstatus `healthy`, `kafka-init` berstatus `Exited (0)` dengan log `kafka-init: topics ready`, dan Jaeger UI dapat dibuka di http://localhost:16686. Kafka UI diaktifkan dengan menambahkan `--profile ui` pada perintah `up`. Bila port 8080 sudah dipakai aplikasi lain, atur `KAFKA_UI_PORT` (misalnya `KAFKA_UI_PORT=8081`) di `infra/.env`.
+
+API *query* Jaeger v2 berada di jalur `/api/v3/` (misalnya `http://localhost:16686/api/v3/services`); jalur lama `/api/services` milik Jaeger v1 mengembalikan 404. Untuk menghentikan seluruh layanan, gunakan `docker compose -f infra/docker-compose.yml down`. Karena data Kafka dan Jaeger tidak disimpan di *volume*, perintah ini juga menghapus seluruh pesan dan *trace*.
+
+Berkas `infra/.env.example` memuat seluruh *environment variable* aplikasi beserta nilai bawaannya.
 
 ## Rencana Menjalankan (setelah implementasi)
 

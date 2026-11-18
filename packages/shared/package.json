@@ -1,0 +1,17 @@
+{
+  "name": "@ppls/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared telemetry, logging, Kafka carrier and config modules.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b"
+  }
+}

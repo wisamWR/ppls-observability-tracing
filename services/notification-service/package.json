@@ -1,0 +1,16 @@
+{
+  "name": "@ppls/notification-service",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kafka consumer (orders.created) with DLQ handling (orders.created.dlq).",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsx --conditions=source src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@ppls/shared": "0.1.0"
+  }
+}

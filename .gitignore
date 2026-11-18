@@ -1,0 +1,29 @@
+# Local-only documents (kept off GitHub)
+/docs/
+/laporan/
+/CLAUDE.md
+
+# Node.js
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+
+# LaTeX
+laporan/*.aux
+laporan/*.bbl
+laporan/*.blg
+laporan/*.fdb_latexmk
+laporan/*.fls
+laporan/*.log
+laporan/*.lof
+laporan/*.lot
+laporan/*.out
+laporan/*.toc
+laporan/*.synctex.gz
+laporan/**/*.aux
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

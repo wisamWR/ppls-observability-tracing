@@ -1,0 +1,32 @@
+{
+  "name": "ppls-observability-tracing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "End-to-end distributed tracing across an asynchronous Kafka pipeline (manual OpenTelemetry instrumentation, Jaeger v2).",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "services/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "typecheck": "tsc -b --noEmit",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.2",
+    "eslint": "10.15.0",
+    "globals": "17.14.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

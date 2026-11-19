@@ -42,10 +42,13 @@ export function createKafka(options: { clientId: string; brokers: string[]; logg
 
 /**
  * Producer that waits for the broker acknowledgement (acks=all) so the
- * producer span ends only after the record is stored.
+ * producer span ends only after the record is stored. message.timeout.ms
+ * (librdkafka, default 300 s) is lowered so a send fails within 10 s when the
+ * broker is unreachable instead of holding the HTTP request for minutes.
  */
 export function createProducer(kafka: KafkaClient): KafkaProducer {
   return kafka.producer({
+    "message.timeout.ms": 10_000,
     kafkaJS: {
       acks: -1,
       allowAutoTopicCreation: false,

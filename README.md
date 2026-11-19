@@ -3,7 +3,7 @@
 Tugas Mandiri — Pengembangan Perangkat Lunak Scalable (PACS262521)
 Mohammad Wisam Wiraghina
 
-> **Status:** tahap T3 selesai (modul `shared`: telemetri, logger, *carrier* Kafka, *factory* Kafka, konfigurasi). Kode layanan belum diimplementasikan.
+> **Status:** tahap T4 selesai (Order Service: `POST /orders` → *span* `POST /orders` dan `publish_order_created`). Notification Service belum diimplementasikan.
 
 ## Ringkasan
 
@@ -35,7 +35,8 @@ POST /orders                     SERVER    order-service
 |---|---|---|
 | `package.json`, `tsconfig*.json`, `eslint.config.js` | Konfigurasi *npm workspaces*, TypeScript (*project references*), dan ESLint | Selesai (T1) |
 | `packages/shared/` | Modul bersama: telemetri, logger, *carrier* dan *factory* Kafka, konfigurasi | Selesai (T3) |
-| `services/*/` | Kerangka kedua layanan | Kerangka (T1) |
+| `services/order-service/` | Express 5: `POST /orders`, `GET /healthz`, Kafka *producer* | Selesai (T4) |
+| `services/notification-service/` | Kafka *consumer* dan DLQ | Kerangka (T1) |
 | `infra/docker-compose.yml` | Kafka (KRaft), `kafka-init`, Jaeger v2, Kafka UI (profil `ui`) | Selesai (T2) |
 | `infra/.env.example` | Contoh seluruh *environment variable* aplikasi | Selesai (T2) |
 | `scripts/` | *Workspace* skrip; saat ini berisi `smoke-telemetry.ts` | Sebagian (T3) |
@@ -107,6 +108,46 @@ npm run smoke:telemetry -- notification-service
 ```
 
 Keluaran yang diharapkan adalah tiga baris `PASS` dan kode keluar 0. Layanan yang diuji kemudian muncul pada daftar *Service* di Jaeger UI.
+
+## Order Service
+
+Menjalankan (infrastruktur harus sudah berjalan):
+
+```
+npm run dev -w services/order-service
+```
+
+Bila `infra/.env` ada, berkas tersebut dimuat otomatis (opsi `--env-file-if-exists` Node.js); bila tidak ada, nilai bawaan dipakai.
+
+Mengirim pesanan, varian bash:
+
+```bash
+curl -X POST http://localhost:5000/orders -H "Content-Type: application/json" \
+     -d '{"order_id":"ORD-1001","item":"Buku Diktat Scalable","amount":150000}'
+```
+
+Varian PowerShell (`curl` pada Windows PowerShell 5.1 adalah alias `Invoke-WebRequest`, sehingga dipakai `Invoke-RestMethod`):
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://localhost:5000/orders -ContentType "application/json" `
+  -Body '{"order_id":"ORD-1001","item":"Buku Diktat Scalable","amount":150000}'
+```
+
+| Kondisi | Respons | *Span* |
+|---|---|---|
+| *Body* berupa objek JSON | `202 Accepted` berisi `order_id`, `trace_id`, dan partisi Kafka | `POST /orders` (SERVER) → `publish_order_created` (PRODUCER) |
+| *Body* bukan JSON atau bukan objek | `400 Bad Request` | `POST /orders` saja; status tidak `ERROR` (4xx bukan error pada *span* SERVER) |
+| Kafka tidak dapat dijangkau | `503 Service Unavailable` setelah ±10 detik (`message.timeout.ms`) | Kedua *span* berstatus `ERROR` dengan *exception event* |
+
+Validasi aturan bisnis (misalnya `amount <= 0`) sengaja tidak dilakukan di sini, sehingga pesanan dengan `amount: -1` tetap diterima (202) dan baru ditolak oleh Notification Service. `GET /healthz` tidak dilacak agar Jaeger tidak dipenuhi *trace* pemeriksaan kesehatan.
+
+`trace_id` pada respons dapat langsung dibuka di Jaeger UI: `http://localhost:16686/trace/<trace_id>`. Isi *header* `traceparent` pada pesan Kafka dapat diperiksa dengan:
+
+```
+docker compose -f infra/docker-compose.yml exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic orders.created --from-beginning --property print.headers=true --property print.key=true
+```
+
+Pada Git Bash, awali perintah tersebut dengan `MSYS_NO_PATHCONV=1` agar jalur `/opt/kafka/...` tidak diubah menjadi jalur Windows.
 
 ## Rencana Menjalankan (setelah implementasi)
 

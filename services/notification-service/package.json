@@ -7,10 +7,11 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc -b",
-    "dev": "tsx --conditions=source src/index.ts",
+    "dev": "tsx --conditions=source --env-file-if-exists=../../infra/.env src/index.ts",
     "start": "node dist/index.js"
   },
   "dependencies": {
+    "@opentelemetry/api": "1.10.0",
     "@ppls/shared": "0.1.0"
   }
 }

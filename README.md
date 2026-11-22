@@ -3,7 +3,7 @@
 Tugas Mandiri — Pengembangan Perangkat Lunak Scalable (PACS262521)
 Mohammad Wisam Wiraghina
 
-> **Status:** tahap T4 selesai (Order Service: `POST /orders` → *span* `POST /orders` dan `publish_order_created`). Notification Service belum diimplementasikan.
+> **Status:** tahap T5 selesai (Notification Service: *extract* konteks, *span* `process_notification`, log JSON, *commit* manual). Skenario A lulus. Penanganan error dan DLQ (T6) belum diimplementasikan.
 
 ## Ringkasan
 
@@ -36,7 +36,7 @@ POST /orders                     SERVER    order-service
 | `package.json`, `tsconfig*.json`, `eslint.config.js` | Konfigurasi *npm workspaces*, TypeScript (*project references*), dan ESLint | Selesai (T1) |
 | `packages/shared/` | Modul bersama: telemetri, logger, *carrier* dan *factory* Kafka, konfigurasi | Selesai (T3) |
 | `services/order-service/` | Express 5: `POST /orders`, `GET /healthz`, Kafka *producer* | Selesai (T4) |
-| `services/notification-service/` | Kafka *consumer* dan DLQ | Kerangka (T1) |
+| `services/notification-service/` | Kafka *consumer*: *extract* konteks, *span* CONSUMER, log JSON, *commit* manual | Selesai (T5); DLQ menyusul (T6) |
 | `infra/docker-compose.yml` | Kafka (KRaft), `kafka-init`, Jaeger v2, Kafka UI (profil `ui`) | Selesai (T2) |
 | `infra/.env.example` | Contoh seluruh *environment variable* aplikasi | Selesai (T2) |
 | `scripts/` | *Workspace* skrip; saat ini berisi `smoke-telemetry.ts` | Sebagian (T3) |
@@ -148,6 +148,39 @@ docker compose -f infra/docker-compose.yml exec kafka /opt/kafka/bin/kafka-conso
 ```
 
 Pada Git Bash, awali perintah tersebut dengan `MSYS_NO_PATHCONV=1` agar jalur `/opt/kafka/...` tidak diubah menjadi jalur Windows.
+
+## Notification Service
+
+Menjalankan di terminal terpisah (infrastruktur harus sudah berjalan):
+
+```
+npm run dev -w services/notification-service
+```
+
+Untuk setiap pesan dari `orders.created`, layanan ini:
+
+1. merekonstruksi konteks induk dari *header* `traceparent` dengan `propagation.extract()` dan `kafkaHeaderGetter`;
+2. membuat *span* `process_notification` (CONSUMER) sebagai anak `publish_order_created`, dengan atribut `messaging.*`, `kafka.offset`, `order.id`, dan `app.queue_delay_ms` (waktu mulai proses dikurangi *timestamp* `CreateTime` pesan);
+3. menyimulasikan pengiriman notifikasi dengan jeda acak `PROCESSING_DELAY_MIN_MS`–`PROCESSING_DELAY_MAX_MS`;
+4. melakukan *commit offset* secara manual (`offset + 1`) setelah pemrosesan berhasil, lalu mencatat log `Notification processed successfully`.
+
+Tiga partisi diproses paralel, satu pesan dalam satu waktu per partisi. Pesan yang terkirim saat layanan mati diproses ketika layanan berjalan kembali, sedangkan pesan yang sudah di-*commit* tidak diproses ulang.
+
+### Skenario A
+
+Dengan kedua layanan berjalan, kirim satu pesanan (lihat bagian Order Service), lalu buka `trace_id` dari respons di Jaeger UI. Hasil yang diharapkan:
+
+```
+POST /orders                     SERVER    order-service
+└── publish_order_created        PRODUCER  order-service
+    └── process_notification     CONSUMER  notification-service
+```
+
+Nilai `trace_id` pada log JSON Notification Service sama dengan Trace ID di Jaeger, dan `span_id`-nya sama dengan *span* `process_notification`. *Offset* yang telah di-*commit* dapat diperiksa dengan:
+
+```
+docker compose -f infra/docker-compose.yml exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group notification-service
+```
 
 ## Rencana Menjalankan (setelah implementasi)
 

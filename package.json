@@ -17,7 +17,9 @@
     "clean": "tsc -b --clean",
     "typecheck": "tsc -b --noEmit",
     "lint": "eslint .",
-    "smoke:telemetry": "npm run smoke:telemetry -w scripts --"
+    "smoke:telemetry": "npm run smoke:telemetry -w scripts --",
+    "load-test": "npm run load-test -w scripts --",
+    "analyze-latency": "npm run analyze-latency -w scripts --"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

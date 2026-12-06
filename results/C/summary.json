@@ -1,0 +1,89 @@
+{
+  "scenario": "C",
+  "description": "Burst: 300 requests at once with concurrency 50, FAILURE_RATE=0",
+  "generated_at": "2026-12-06T10:26:56.648Z",
+  "source": "http://localhost:16686/api/v3/traces (service order-service, operation \"POST /orders\")",
+  "percentile_method": "nearest-rank: value at rank ceil(p/100 * n) of the ascending data",
+  "window": {
+    "start": "2026-12-06T10:26:23.644Z",
+    "end": "2026-12-06T10:26:28.300Z"
+  },
+  "requests": {
+    "sent": 300,
+    "accepted": 300,
+    "failed": 0
+  },
+  "traces": {
+    "in_window": 300,
+    "from_this_run": 300,
+    "complete": 300,
+    "incomplete": 0,
+    "incomplete_trace_ids": [],
+    "ok": 300,
+    "error": 0,
+    "error_rate": 0,
+    "errors_by_type": {},
+    "with_dlq_span": 0,
+    "redelivered": 0
+  },
+  "dlq": {
+    "expected_failure_rate": 0,
+    "messages_in_kafka_during_run": 0
+  },
+  "metrics_ms": {
+    "http_ms": {
+      "n": 300,
+      "min": 3.942,
+      "p50": 19.952,
+      "p95": 52.195,
+      "p99": 54.001,
+      "max": 55.523,
+      "mean": 24.071
+    },
+    "publish_ms": {
+      "n": 300,
+      "min": 3.383,
+      "p50": 19.295,
+      "p95": 51.458,
+      "p99": 53.085,
+      "max": 54.805,
+      "mean": 23.317
+    },
+    "queue_delay_ms": {
+      "n": 300,
+      "min": -25.944,
+      "p50": 12350.458,
+      "p95": 23684.621,
+      "p99": 25203.121,
+      "max": 25484.247,
+      "mean": 12377.2
+    },
+    "processing_ms": {
+      "n": 300,
+      "min": 51.85,
+      "p50": 187.928,
+      "p95": 286.178,
+      "p99": 298.138,
+      "max": 301.713,
+      "mean": 179.592
+    },
+    "end_to_end_ms": {
+      "n": 300,
+      "min": 270.124,
+      "p50": 12494.563,
+      "p95": 23847.91,
+      "p99": 25424.999,
+      "max": 25752.822,
+      "mean": 12580.485
+    },
+    "app_queue_delay_ms": {
+      "n": 300,
+      "min": 9,
+      "p50": 12392,
+      "p95": 23696,
+      "p99": 25215,
+      "max": 25496,
+      "mean": 12400.217
+    }
+  }
+}

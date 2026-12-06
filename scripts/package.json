@@ -5,7 +5,9 @@
   "description": "Smoke tests, load test and latency analysis scripts.",
   "type": "module",
   "scripts": {
-    "smoke:telemetry": "tsx --conditions=source smoke-telemetry.ts"
+    "smoke:telemetry": "tsx --conditions=source smoke-telemetry.ts",
+    "load-test": "tsx --conditions=source --env-file-if-exists=../infra/.env load-test.ts",
+    "analyze-latency": "tsx --conditions=source --env-file-if-exists=../infra/.env analyze-latency.ts"
   },
   "dependencies": {
     "@opentelemetry/api": "1.10.0",

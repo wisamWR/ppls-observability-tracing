@@ -1,0 +1,89 @@
+{
+  "scenario": "B",
+  "description": "Normal load: 100 requests at ~10 requests/s, FAILURE_RATE=0",
+  "generated_at": "2026-12-06T10:26:01.050Z",
+  "source": "http://localhost:16686/api/v3/traces (service order-service, operation \"POST /orders\")",
+  "percentile_method": "nearest-rank: value at rank ceil(p/100 * n) of the ascending data",
+  "window": {
+    "start": "2026-12-06T10:25:41.000Z",
+    "end": "2026-12-06T10:25:54.911Z"
+  },
+  "requests": {
+    "sent": 100,
+    "accepted": 100,
+    "failed": 0
+  },
+  "traces": {
+    "in_window": 100,
+    "from_this_run": 100,
+    "complete": 100,
+    "incomplete": 0,
+    "incomplete_trace_ids": [],
+    "ok": 100,
+    "error": 0,
+    "error_rate": 0,
+    "errors_by_type": {},
+    "with_dlq_span": 0,
+    "redelivered": 0
+  },
+  "dlq": {
+    "expected_failure_rate": 0,
+    "messages_in_kafka_during_run": 0
+  },
+  "metrics_ms": {
+    "http_ms": {
+      "n": 100,
+      "min": 8.333,
+      "p50": 9.058,
+      "p95": 10.607,
+      "p99": 20.125,
+      "max": 20.453,
+      "mean": 9.42
+    },
+    "publish_ms": {
+      "n": 100,
+      "min": 7.588,
+      "p50": 8.039,
+      "p95": 9.097,
+      "p99": 12.595,
+      "max": 17.667,
+      "mean": 8.284
+    },
+    "queue_delay_ms": {
+      "n": 100,
+      "min": 2.333,
+      "p50": 204.144,
+      "p95": 774.891,
+      "p99": 873.23,
+      "max": 875.08,
+      "mean": 258.156
+    },
+    "processing_ms": {
+      "n": 100,
+      "min": 52.313,
+      "p50": 167.904,
+      "p95": 288.167,
+      "p99": 298.965,
+      "max": 331.391,
+      "mean": 167.22
+    },
+    "end_to_end_ms": {
+      "n": 100,
+      "min": 86.818,
+      "p50": 376.609,
+      "p95": 944.921,
+      "p99": 1056.287,
+      "max": 1088.197,
+      "mean": 434.26
+    },
+    "app_queue_delay_ms": {
+      "n": 100,
+      "min": 11,
+      "p50": 212,
+      "p95": 783,
+      "p99": 881,
+      "max": 883,
+      "mean": 265.99
+    }
+  }
+}

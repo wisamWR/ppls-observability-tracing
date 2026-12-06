@@ -1,0 +1,89 @@
+{
+  "scenario": "D",
+  "description": "Backlog: consumer stopped, 50 requests at ~10 requests/s, then the consumer is started again",
+  "generated_at": "2026-12-06T10:28:12.566Z",
+  "source": "http://localhost:16686/api/v3/traces (service order-service, operation \"POST /orders\")",
+  "percentile_method": "nearest-rank: value at rank ceil(p/100 * n) of the ascending data",
+  "window": {
+    "start": "2026-12-06T10:27:14.880Z",
+    "end": "2026-12-06T10:27:23.792Z"
+  },
+  "requests": {
+    "sent": 50,
+    "accepted": 50,
+    "failed": 0
+  },
+  "traces": {
+    "in_window": 50,
+    "from_this_run": 50,
+    "complete": 50,
+    "incomplete": 0,
+    "incomplete_trace_ids": [],
+    "ok": 50,
+    "error": 0,
+    "error_rate": 0,
+    "errors_by_type": {},
+    "with_dlq_span": 0,
+    "redelivered": 0
+  },
+  "dlq": {
+    "expected_failure_rate": 0,
+    "messages_in_kafka_during_run": 0
+  },
+  "metrics_ms": {
+    "http_ms": {
+      "n": 50,
+      "min": 7.303,
+      "p50": 8.324,
+      "p95": 8.61,
+      "p99": 9.836,
+      "max": 9.836,
+      "mean": 8.297
+    },
+    "publish_ms": {
+      "n": 50,
+      "min": 6.779,
+      "p50": 7.572,
+      "p95": 7.938,
+      "p99": 8.256,
+      "max": 8.256,
+      "mean": 7.551
+    },
+    "queue_delay_ms": {
+      "n": 50,
+      "min": 38458.474,
+      "p50": 39816.16,
+      "p95": 42562.439,
+      "p99": 42801.234,
+      "max": 42801.234,
+      "mean": 40359.929
+    },
+    "processing_ms": {
+      "n": 50,
+      "min": 53.346,
+      "p50": 207.113,
+      "p95": 282.749,
+      "p99": 292.958,
+      "max": 292.958,
+      "mean": 195.01
+    },
+    "end_to_end_ms": {
+      "n": 50,
+      "min": 38640.375,
+      "p50": 40006.026,
+      "p95": 42772.404,
+      "p99": 43017.113,
+      "max": 43017.113,
+      "mean": 40562.77
+    },
+    "app_queue_delay_ms": {
+      "n": 50,
+      "min": 38466,
+      "p50": 39821,
+      "p95": 42569,
+      "p99": 42809,
+      "max": 42809,
+      "mean": 40367.16
+    }
+  }
+}

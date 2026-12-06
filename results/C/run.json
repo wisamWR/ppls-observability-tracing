@@ -1,0 +1,41 @@
+{
+  "scenario": "C",
+  "description": "Burst: 300 requests at once with concurrency 50, FAILURE_RATE=0",
+  "parameters": {
+    "requests": 300,
+    "mode": {
+      "type": "concurrency",
+      "concurrency": 50
+    },
+    "expected_failure_rate": 0,
+    "consumer_stopped": false
+  },
+  "order_service_url": "http://localhost:5000",
+  "order_topic": "orders.created",
+  "consumer_group": "notification-service",
+  "started_at": "2026-12-06T10:26:25.644Z",
+  "finished_sending_at": "2026-12-06T10:26:26.300Z",
+  "drained_at": "2026-12-06T10:26:52.508Z",
+  "http": {
+    "sent": 300,
+    "accepted": 300,
+    "failed": 0,
+    "status_counts": {
+      "202": 300
+    },
+    "client_latency_ms": {
+      "min": 30.559,
+      "p50": 93.649,
+      "p95": 203.808,
+      "p99": 229.937,
+      "max": 234.205,
+      "mean": 104.006
+    }
+  },
+  "dlq": {
+    "topic": "orders.created.dlq",
+    "end_offset_before": 5,
+    "end_offset_after": 5,
+    "messages": 0
+  }
+}

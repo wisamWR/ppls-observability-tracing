@@ -1,0 +1,147 @@
+{
+  "scenario": "F",
+  "description": "Random errors: 200 requests at ~10 requests/s with FAILURE_RATE=0.05",
+  "generated_at": "2026-12-06T10:29:01.255Z",
+  "source": "http://localhost:16686/api/v3/traces (service order-service, operation \"POST /orders\")",
+  "percentile_method": "nearest-rank: value at rank ceil(p/100 * n) of the ascending data",
+  "window": {
+    "start": "2026-12-06T10:28:32.999Z",
+    "end": "2026-12-06T10:28:56.909Z"
+  },
+  "requests": {
+    "sent": 200,
+    "accepted": 200,
+    "failed": 0
+  },
+  "traces": {
+    "in_window": 200,
+    "from_this_run": 200,
+    "complete": 200,
+    "incomplete": 0,
+    "incomplete_trace_ids": [],
+    "ok": 188,
+    "error": 12,
+    "error_rate": 0.06,
+    "errors_by_type": {
+      "SimulatedProcessingError": 12
+    },
+    "with_dlq_span": 12,
+    "redelivered": 0
+  },
+  "dlq": {
+    "expected_failure_rate": 0.05,
+    "messages_in_kafka_during_run": 12
+  },
+  "metrics_ms": {
+    "http_ms": {
+      "n": 200,
+      "min": 7.231,
+      "p50": 8.273,
+      "p95": 10.473,
+      "p99": 12.569,
+      "max": 17.58,
+      "mean": 8.569
+    },
+    "publish_ms": {
+      "n": 200,
+      "min": 6.77,
+      "p50": 7.593,
+      "p95": 9.511,
+      "p99": 11.799,
+      "max": 16.9,
+      "mean": 7.856
+    },
+    "queue_delay_ms": {
+      "n": 200,
+      "min": 3.713,
+      "p50": 433.513,
+      "p95": 864.564,
+      "p99": 932.632,
+      "max": 1009.538,
+      "mean": 470.699
+    },
+    "processing_ms": {
+      "n": 200,
+      "min": 49.696,
+      "p50": 180.049,
+      "p95": 286.792,
+      "p99": 298.645,
+      "max": 304.217,
+      "mean": 175.712
+    },
+    "end_to_end_ms": {
+      "n": 200,
+      "min": 110.797,
+      "p50": 635.126,
+      "p95": 1046.901,
+      "p99": 1135.707,
+      "max": 1248.78,
+      "mean": 654.587
+    },
+    "app_queue_delay_ms": {
+      "n": 200,
+      "min": 9,
+      "p50": 441,
+      "p95": 872,
+      "p99": 940,
+      "max": 1016,
+      "mean": 478.325
+    }
+  },
+  "metrics_ms_ok_only": {
+    "http_ms": {
+      "n": 188,
+      "min": 7.231,
+      "p50": 8.273,
+      "p95": 10.768,
+      "p99": 12.895,
+      "max": 17.58,
+      "mean": 8.579
+    },
+    "publish_ms": {
+      "n": 188,
+      "min": 6.77,
+      "p50": 7.593,
+      "p95": 9.871,
+      "p99": 12.185,
+      "max": 16.9,
+      "mean": 7.863
+    },
+    "queue_delay_ms": {
+      "n": 188,
+      "min": 3.713,
+      "p50": 432.354,
+      "p95": 866.908,
+      "p99": 945.541,
+      "max": 1009.538,
+      "mean": 467.164
+    },
+    "processing_ms": {
+      "n": 188,
+      "min": 49.696,
+      "p50": 178.212,
+      "p95": 286.792,
+      "p99": 298.645,
+      "max": 300.649,
+      "mean": 174.857
+    },
+    "end_to_end_ms": {
+      "n": 188,
+      "min": 110.797,
+      "p50": 631.085,
+      "p95": 1046.901,
+      "p99": 1164.936,
+      "max": 1248.78,
+      "mean": 650.208
+    },
+    "app_queue_delay_ms": {
+      "n": 188,
+      "min": 9,
+      "p50": 440,
+      "p95": 875,
+      "p99": 952,
+      "max": 1016,
+      "mean": 474.793
+    }
+  }
+}

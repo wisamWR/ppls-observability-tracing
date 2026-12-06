@@ -1,0 +1,41 @@
+{
+  "scenario": "D",
+  "description": "Backlog: consumer stopped, 50 requests at ~10 requests/s, then the consumer is started again",
+  "parameters": {
+    "requests": 50,
+    "mode": {
+      "type": "rate",
+      "ratePerSecond": 10
+    },
+    "expected_failure_rate": 0,
+    "consumer_stopped": true
+  },
+  "order_service_url": "http://localhost:5000",
+  "order_topic": "orders.created",
+  "consumer_group": "notification-service",
+  "started_at": "2026-12-06T10:27:16.880Z",
+  "finished_sending_at": "2026-12-06T10:27:21.792Z",
+  "drained_at": "2026-12-06T10:28:04.130Z",
+  "http": {
+    "sent": 50,
+    "accepted": 50,
+    "failed": 0,
+    "status_counts": {
+      "202": 50
+    },
+    "client_latency_ms": {
+      "min": 9.091,
+      "p50": 10.894,
+      "p95": 13.252,
+      "p99": 21.975,
+      "max": 21.975,
+      "mean": 11.256
+    }
+  },
+  "dlq": {
+    "topic": "orders.created.dlq",
+    "end_offset_before": 5,
+    "end_offset_after": 5,
+    "messages": 0
+  }
+}

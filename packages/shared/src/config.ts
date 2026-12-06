@@ -130,3 +130,21 @@ export function loadNotificationServiceConfig(env: Env = process.env): Notificat
     processingDelayMaxMs,
   };
 }
+
+/** Configuration of scripts/load-test.ts and scripts/analyze-latency.ts. */
+export interface ScriptsConfig extends CommonConfig {
+  dlqTopic: string;
+  consumerGroup: string;
+  orderServiceUrl: string;
+  jaegerQueryUrl: string;
+}
+
+export function loadScriptsConfig(env: Env = process.env): ScriptsConfig {
+  return {
+    ...loadCommonConfig(env),
+    dlqTopic: readString(env, "DLQ_TOPIC", "orders.created.dlq"),
+    consumerGroup: readString(env, "CONSUMER_GROUP", "notification-service"),
+    orderServiceUrl: readUrl(env, "ORDER_SERVICE_URL", "http://localhost:5000").replace(/\/+$/, ""),
+    jaegerQueryUrl: readUrl(env, "JAEGER_QUERY_URL", "http://localhost:16686").replace(/\/+$/, ""),
+  };
+}

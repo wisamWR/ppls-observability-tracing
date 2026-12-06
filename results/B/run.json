@@ -1,0 +1,41 @@
+{
+  "scenario": "B",
+  "description": "Normal load: 100 requests at ~10 requests/s, FAILURE_RATE=0",
+  "parameters": {
+    "requests": 100,
+    "mode": {
+      "type": "rate",
+      "ratePerSecond": 10
+    },
+    "expected_failure_rate": 0,
+    "consumer_stopped": false
+  },
+  "order_service_url": "http://localhost:5000",
+  "order_topic": "orders.created",
+  "consumer_group": "notification-service",
+  "started_at": "2026-12-06T10:25:43.000Z",
+  "finished_sending_at": "2026-12-06T10:25:52.911Z",
+  "drained_at": "2026-12-06T10:25:53.926Z",
+  "http": {
+    "sent": 100,
+    "accepted": 100,
+    "failed": 0,
+    "status_counts": {
+      "202": 100
+    },
+    "client_latency_ms": {
+      "min": 10.934,
+      "p50": 11.795,
+      "p95": 16.167,
+      "p99": 42.423,
+      "max": 110.36,
+      "mean": 13.425
+    }
+  },
+  "dlq": {
+    "topic": "orders.created.dlq",
+    "end_offset_before": 5,
+    "end_offset_after": 5,
+    "messages": 0
+  }
+}

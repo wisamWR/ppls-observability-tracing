@@ -3,7 +3,7 @@
 Tugas Mandiri — Pengembangan Perangkat Lunak Scalable (PACS262521)
 Mohammad Wisam Wiraghina
 
-> **Status:** tahap T6 selesai (penanganan error dan *Dead Letter Queue*). Skenario A dan E lulus. Skrip uji beban dan analisis latensi (T7) belum dibuat.
+> **Status:** tahap T7 selesai (uji beban dan analisis latensi). Skenario A dan E lulus; skenario B, C, D, dan F telah dijalankan dan hasilnya tersimpan di `results/`. Dockerfile dan profil `app` (T8) belum dibuat.
 
 ## Ringkasan
 
@@ -39,7 +39,8 @@ POST /orders                     SERVER    order-service
 | `services/notification-service/` | Kafka *consumer*: *extract* konteks, *span* CONSUMER, log JSON, *commit* manual, validasi, kegagalan acak, DLQ (`publish_order_dlq`) | Selesai (T6) |
 | `infra/docker-compose.yml` | Kafka (KRaft), `kafka-init`, Jaeger v2, Kafka UI (profil `ui`) | Selesai (T2) |
 | `infra/.env.example` | Contoh seluruh *environment variable* aplikasi | Selesai (T2) |
-| `scripts/` | *Workspace* skrip; saat ini berisi `smoke-telemetry.ts` | Sebagian (T3) |
+| `scripts/` | `smoke-telemetry.ts` (T3), `load-test.ts` dan `analyze-latency.ts` (skenario B, C, D, F), `scenarios.ts` (definisi skenario, persentil, CSV) | Selesai (T7) |
+| `results/` | Hasil uji per skenario: `run.json`, `requests.csv`, `latency.csv`, `summary.json` | Selesai (T7) |
 | `deploy/` | Skrip *deployment* EC2 | Belum dibuat |
 
 ## Prasyarat
@@ -252,6 +253,67 @@ docker compose -f infra/docker-compose.yml exec kafka /opt/kafka/bin/kafka-conso
 ```
 
 Nilai `traceparent` pada pesan DLQ memuat Trace ID asal dan *span ID* `publish_order_dlq`. `DeserializationError` dapat diuji dengan mengirim teks biasa langsung ke topik (`kafka-console-producer.sh --topic orders.created`); karena pesan tersebut tidak membawa `traceparent`, *span* `process_notification` menjadi *root* *trace* baru. `SimulatedProcessingError` diuji dengan menjalankan Notification Service memakai `FAILURE_RATE=1` (atau nilai lain di `infra/.env`).
+
+## Uji Beban dan Analisis Latensi
+
+| Skenario | Beban | Kondisi Notification Service |
+|---|---|---|
+| B | 100 permintaan, laju ±10/detik (*open loop*) | Berjalan, `FAILURE_RATE=0` |
+| C | 300 permintaan sekaligus, konkurensi 50 (*closed loop*) | Berjalan, `FAILURE_RATE=0` |
+| D | 50 permintaan, laju ±10/detik | Dihentikan saat permintaan dikirim, lalu dijalankan kembali |
+| F | 200 permintaan, laju ±10/detik | Berjalan, `FAILURE_RATE=0.05` |
+
+Langkah (PowerShell maupun bash), dengan infrastruktur dan Order Service berjalan:
+
+```
+npm run load-test -- B          # kirim beban, tunggu lag consumer group = 0
+npm run analyze-latency -- B    # ambil trace dari Jaeger, hitung persentil
+```
+
+`load-test` memeriksa prasyarat sebelum mengirim: Order Service menjawab `GET /healthz`, *consumer group* memiliki anggota aktif (B, C, F) atau tidak memiliki anggota (D), dan *lag* awal 0. Setelah seluruh permintaan terkirim, skrip menunggu sampai *lag* `orders.created` menjadi 0. Pada skenario D, skrip mencetak `Backlog created: start the Notification Service now`, lalu menunggu (maksimal 10 menit) sampai Notification Service dijalankan kembali dan *backlog* habis. Nilai `FAILURE_RATE` merupakan konfigurasi Notification Service sehingga harus diatur saat layanan tersebut dijalankan, misalnya `FAILURE_RATE=0.05` di `infra/.env` atau, pada bash, `FAILURE_RATE=0.05 npm run dev -w services/notification-service` (PowerShell: `$env:FAILURE_RATE="0.05"; npm run dev -w services/notification-service`).
+
+`analyze-latency` mengambil *trace* `order-service` (operasi `POST /orders`) dalam rentang waktu skenario dari `GET /api/v3/traces`, memilih *trace* lengkap (R = `POST /orders`, P = `publish_order_created`, C = `process_notification`), dan menghitung lima metrik rancangan bagian 9.1 dengan persentil *nearest-rank*. Atribut `app.queue_delay_ms` (waktu mulai proses dikurangi `CreateTime` pesan) ikut diringkas sebagai pembanding. Skrip keluar dengan kode 1 bila jumlah *trace* lengkap kurang dari jumlah permintaan yang diterima.
+
+| Berkas di `results/<skenario>/` | Isi |
+|---|---|
+| `run.json` | Parameter, rentang waktu, jumlah status HTTP, latensi sisi *client*, jumlah pesan baru di DLQ |
+| `requests.csv` | Satu baris per permintaan: `order_id`, waktu kirim, status, latensi *client*, `trace_id`, partisi |
+| `latency.csv` | Satu baris per *trace* lengkap: kelima metrik (ms), status, jenis error, jumlah *span* DLQ |
+| `summary.json` | Jumlah *trace* (lengkap, error, per jenis error, dengan *span* DLQ) dan statistik per metrik |
+
+### Hasil (lokal)
+
+Dijalankan pada 6 Desember 2026 di satu mesin Linux (Intel i3-3240, 4 *thread*, RAM 7,6 GB; Debian 13, Node.js 24.23.0, Docker 26.1). Seluruh permintaan diterima (202) dan seluruh *trace* lengkap: B 100/100, C 300/300, D 50/50, F 200/200.
+
+| Skenario | Metrik (ms) | P50 | P95 | P99 | Min | Maks | Rata-rata |
+|---|---|---|---|---|---|---|---|
+| B | Latensi HTTP | 9,1 | 10,6 | 20,1 | 8,3 | 20,5 | 9,4 |
+| B | Latensi publikasi | 8,0 | 9,1 | 12,6 | 7,6 | 17,7 | 8,3 |
+| B | *Queueing delay* | 204,1 | 774,9 | 873,2 | 2,3 | 875,1 | 258,2 |
+| B | Waktu pemrosesan | 167,9 | 288,2 | 299,0 | 52,3 | 331,4 | 167,2 |
+| B | Latensi *end-to-end* | 376,6 | 944,9 | 1.056,3 | 86,8 | 1.088,2 | 434,3 |
+| C | Latensi HTTP | 20,0 | 52,2 | 54,0 | 3,9 | 55,5 | 24,1 |
+| C | Latensi publikasi | 19,3 | 51,5 | 53,1 | 3,4 | 54,8 | 23,3 |
+| C | *Queueing delay* | 12.350,5 | 23.684,6 | 25.203,1 | -25,9 | 25.484,2 | 12.377,2 |
+| C | Waktu pemrosesan | 187,9 | 286,2 | 298,1 | 51,9 | 301,7 | 179,6 |
+| C | Latensi *end-to-end* | 12.494,6 | 23.847,9 | 25.425,0 | 270,1 | 25.752,8 | 12.580,5 |
+| D | Latensi HTTP | 8,3 | 8,6 | 9,8 | 7,3 | 9,8 | 8,3 |
+| D | Latensi publikasi | 7,6 | 7,9 | 8,3 | 6,8 | 8,3 | 7,6 |
+| D | *Queueing delay* | 39.816,2 | 42.562,4 | 42.801,2 | 38.458,5 | 42.801,2 | 40.359,9 |
+| D | Waktu pemrosesan | 207,1 | 282,7 | 293,0 | 53,3 | 293,0 | 195,0 |
+| D | Latensi *end-to-end* | 40.006,0 | 42.772,4 | 43.017,1 | 38.640,4 | 43.017,1 | 40.562,8 |
+| F | Latensi HTTP | 8,3 | 10,5 | 12,6 | 7,2 | 17,6 | 8,6 |
+| F | Latensi publikasi | 7,6 | 9,5 | 11,8 | 6,8 | 16,9 | 7,9 |
+| F | *Queueing delay* | 433,5 | 864,6 | 932,6 | 3,7 | 1.009,5 | 470,7 |
+| F | Waktu pemrosesan | 180,0 | 286,8 | 298,6 | 49,7 | 304,2 | 175,7 |
+| F | Latensi *end-to-end* | 635,1 | 1.046,9 | 1.135,7 | 110,8 | 1.248,8 | 654,6 |
+
+Catatan:
+
+- **B.** Partisi terisi merata (33/33/34) dan hingga tiga pesan diproses paralel. Setiap partisi menerima ±3,3 pesan/detik dengan waktu proses rata-rata ±167 ms (utilisasi ±56%), sehingga variasi waktu proses acak 50–300 ms sudah menimbulkan antrean pendek; *queueing delay* P95 ±0,8 detik.
+- **C.** *Queueing delay* mendominasi latensi *end-to-end* (P95 ±23,7 detik dibandingkan waktu pemrosesan P95 ±0,3 detik): 300 pesan masuk dalam ±0,7 detik, sedangkan *backlog* baru habis ±26 detik kemudian (*throughput* terukur ±11 pesan/detik). Pembagian partisi tidak merata (110/99/91 pesan), sehingga partisi terpadat menentukan ekor latensi; selain waktu proses ±180 ms, setiap pesan juga menanggung *commit offset* sinkron dan pengambilan pesan berikutnya. Satu *trace* memiliki *queueing delay* negatif (−25,9 ms): *consumer* sudah menerima pesan (`app.queue_delay_ms` = 9 ms) sebelum *span* `publish_order_created` berakhir, karena *callback* konfirmasi *broker* tertunda di *event loop* Order Service yang sedang melayani 50 permintaan bersamaan. Kedua layanan memakai jam yang sama, sehingga hal ini bukan *clock skew*. Nilai mentah dipertahankan.
+- **D.** *Consumer* dijalankan kembali ±40 detik setelah pengiriman; seluruh 50 pesan tetap diproses dengan *queueing delay* 38,5–42,8 detik, sedangkan waktu pemrosesan tidak berubah.
+- **F.** 12 dari 200 *trace* (6%) berstatus `ERROR` dengan `SimulatedProcessingError`; jumlah ini sama dengan jumlah *span* `publish_order_dlq` (12) dan jumlah pesan baru di `orders.created.dlq` (12). Nilai harapan 5% (10 pesan) masih dalam variasi binomial (simpangan baku ±3).
 
 ## Rencana Menjalankan (setelah implementasi)
 

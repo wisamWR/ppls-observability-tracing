@@ -6,6 +6,7 @@ import {
   createConsumer,
   createKafka,
   createLogger,
+  createProducer,
   initTelemetry,
   loadNotificationServiceConfig,
   onShutdown,
@@ -44,6 +45,20 @@ const logger = createLogger(SERVICE_NAME, config.logLevel);
 
 const kafka = createKafka({ clientId: SERVICE_NAME, brokers: config.kafkaBrokers, logger });
 const consumer = createConsumer(kafka, config.consumerGroup);
+// DLQ producer (acks=all): a failed message's offset is committed only after
+// the DLQ topic has acknowledged it.
+const producer = createProducer(kafka);
+
+try {
+  await producer.connect();
+} catch (err) {
+  logger.fatal({ err, brokers: config.kafkaBrokers }, "Could not connect Kafka DLQ producer");
+  await shutdown("startup failure");
+  process.exit(1);
+}
+// Hooks run LIFO: the consumer (registered below) stops first, then this
+// producer, then the tracer provider.
+onShutdown("kafka-dlq-producer", () => producer.disconnect());
 
 try {
   await consumer.connect();
@@ -58,12 +73,13 @@ onShutdown("kafka-consumer", () => consumer.disconnect());
 
 await consumer.run({
   partitionsConsumedConcurrently: PARTITIONS_CONSUMED_CONCURRENTLY,
-  eachMessage: createMessageHandler({ tracer: telemetry.tracer, logger, consumer, config }),
+  eachMessage: createMessageHandler({ tracer: telemetry.tracer, logger, consumer, producer, config }),
 });
 
 logger.info(
   {
     topic: config.orderTopic,
+    dlq_topic: config.dlqTopic,
     consumer_group: config.consumerGroup,
     kafka_brokers: config.kafkaBrokers,
     otlp_endpoint: config.otlpEndpoint,

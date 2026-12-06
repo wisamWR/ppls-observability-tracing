@@ -3,7 +3,7 @@
 Tugas Mandiri — Pengembangan Perangkat Lunak Scalable (PACS262521)
 Mohammad Wisam Wiraghina
 
-> **Status:** tahap T8 selesai (Dockerfile dan profil Compose `app`). Skenario A dan E lulus, baik dengan layanan di terminal maupun di kontainer; skenario B, C, D, dan F telah dijalankan dan hasilnya tersimpan di `results/`. Skrip *deployment* EC2 (T9) belum dibuat.
+> **Status:** tahap T9 selesai: skrip *deployment* EC2 di `deploy/`, dan telah diuji pada instans EC2 `t3.small` (Amazon Linux 2023) di AWS Academy Learner Lab. Skenario A, E, dan G lulus di lingkungan lokal (terminal dan kontainer profil `app`, T8) maupun di EC2; skenario B, C, D, dan F telah dijalankan dan hasilnya tersimpan di `results/`.
 
 ## Ringkasan
 
@@ -42,7 +42,7 @@ POST /orders                     SERVER    order-service
 | `infra/.env.example` | Contoh seluruh *environment variable* aplikasi | Selesai (T2) |
 | `scripts/` | `smoke-telemetry.ts` (T3), `load-test.ts` dan `analyze-latency.ts` (skenario B, C, D, F), `scenarios.ts` (definisi skenario, persentil, CSV) | Selesai (T7) |
 | `results/` | Hasil uji per skenario: `run.json`, `requests.csv`, `latency.csv`, `summary.json` | Selesai (T7) |
-| `deploy/` | Skrip *deployment* EC2 | Belum dibuat |
+| `deploy/` | `setup-ec2.sh` (instalasi idempoten di EC2 Amazon Linux 2023), `verify-ec2.sh` (pemeriksaan skenario A, E, G), `README.md` (panduan Learner Lab) | Selesai (T9) |
 
 ## Prasyarat
 
@@ -315,6 +315,7 @@ Catatan:
 - **B.** Partisi terisi merata (33/33/34) dan hingga tiga pesan diproses paralel. Setiap partisi menerima ±3,3 pesan/detik dengan waktu proses rata-rata ±167 ms (utilisasi ±56%), sehingga variasi waktu proses acak 50–300 ms sudah menimbulkan antrean pendek; *queueing delay* P95 ±0,8 detik.
 - **C.** *Queueing delay* mendominasi latensi *end-to-end* (P95 ±23,7 detik dibandingkan waktu pemrosesan P95 ±0,3 detik): 300 pesan masuk dalam ±0,7 detik, sedangkan *backlog* baru habis ±26 detik kemudian (*throughput* terukur ±11 pesan/detik). Pembagian partisi tidak merata (110/99/91 pesan), sehingga partisi terpadat menentukan ekor latensi; selain waktu proses ±180 ms, setiap pesan juga menanggung *commit offset* sinkron dan pengambilan pesan berikutnya. Satu *trace* memiliki *queueing delay* negatif (−25,9 ms): *consumer* sudah menerima pesan (`app.queue_delay_ms` = 9 ms) sebelum *span* `publish_order_created` berakhir, karena *callback* konfirmasi *broker* tertunda di *event loop* Order Service yang sedang melayani 50 permintaan bersamaan. Kedua layanan memakai jam yang sama, sehingga hal ini bukan *clock skew*. Nilai mentah dipertahankan.
 - **D.** *Consumer* dijalankan kembali ±40 detik setelah pengiriman; seluruh 50 pesan tetap diproses dengan *queueing delay* 38,5–42,8 detik, sedangkan waktu pemrosesan tidak berubah.
+- **Resolusi waktu.** SDK OpenTelemetry JS mengambil waktu mulai *span* dari `Date.now()` (resolusi 1 ms), sedangkan waktu selesai dihitung dari waktu mulai ditambah durasi `performance.now()` (sub-milidetik). Durasi satu *span* (latensi HTTP, publikasi, waktu pemrosesan) karena itu presisi, sedangkan metrik lintas *span* (*queueing delay*, *end-to-end*) memiliki resolusi ±1 ms.
 - **F.** 12 dari 200 *trace* (6%) berstatus `ERROR` dengan `SimulatedProcessingError`; jumlah ini sama dengan jumlah *span* `publish_order_dlq` (12) dan jumlah pesan baru di `orders.created.dlq` (12). Nilai harapan 5% (10 pesan) masih dalam variasi binomial (simpangan baku ±3).
 
 ## Menjalankan dalam Kontainer (profil `app`)
@@ -337,6 +338,17 @@ docker compose -f infra/docker-compose.yml logs -f notification-service
 | Penghentian | `docker compose stop` mengirim `SIGTERM`; *consumer* keluar dari *group*, *producer* ditutup, dan *span* yang tersisa dikirim sebelum proses berakhir (kode keluar 0). Kontainer berjalan sebagai pengguna `node` (bukan root) dengan `init: true`. |
 
 Untuk mengirim beban ke kontainer, `npm run load-test` dan `npm run analyze-latency` tetap dijalankan dari *host* karena port 5000, 9092, dan 16686 dipublikasikan.
+
+## Deployment ke EC2
+
+Panduan lengkap ada di [`deploy/README.md`](deploy/README.md). Ringkasnya: buat instans `t3.medium` (atau `t3.small`, yang dipakai pada pengujian) Amazon Linux 2023 (*security group*: 22, 5000, 16686 dari IP penyusun), salin repositori ke `/opt/ppls-observability-tracing` (repositori privat: lewat `scp`, atau `git clone` dengan token baca-saja), lalu jalankan:
+
+```bash
+sudo bash /opt/ppls-observability-tracing/deploy/setup-ec2.sh
+bash /opt/ppls-observability-tracing/deploy/verify-ec2.sh
+```
+
+`setup-ec2.sh` idempoten sehingga dapat dijalankan ulang setelah *sandbox* Learner Lab ter-*reset* atau untuk memperbarui versi. `verify-ec2.sh` menjalankan skenario A dan E serta mencocokkan `trace_id` log dengan Jaeger (G), lalu mencetak `PASS`/`FAIL`.
 
 ## Rencana Menjalankan (setelah implementasi)
 

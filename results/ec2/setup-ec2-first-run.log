@@ -1,0 +1,16 @@
+[setup-ec2] 2026-12-06T14:15:57Z installing packages: docker git
+[setup-ec2] 2026-12-06T14:16:58Z installing docker-compose from https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64
+[setup-ec2] 2026-12-06T14:16:58Z installing docker-buildx from https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-amd64
+[setup-ec2] 2026-12-06T14:16:59Z enabling and starting docker
+[setup-ec2] 2026-12-06T14:17:01Z Docker Compose version v5.8.1, github.com/docker/buildx v0.39.1
+[setup-ec2] 2026-12-06T14:17:01Z added ec2-user to the docker group (takes effect at the next login)
+[setup-ec2] 2026-12-06T14:17:01Z creating 2048 MB swap file
+[setup-ec2] 2026-12-06T14:17:16Z swap enabled
+[setup-ec2] 2026-12-06T14:17:16Z using copy without .git at /opt/ppls-observability-tracing
+[setup-ec2] 2026-12-06T14:17:16Z deploying commit (no git metadata)
+[setup-ec2] 2026-12-06T14:17:17Z created infra/.env from infra/.env.example
+[setup-ec2] 2026-12-06T14:17:17Z infra/.env: DEPLOYMENT_ENV=aws FAILURE_RATE=0
+[setup-ec2] 2026-12-06T14:17:17Z docker compose --profile app up -d --build (first build takes a few minutes)
+[setup-ec2] 2026-12-06T14:18:24Z waiting for the Order Service (timeout 300s)
+[setup-ec2] 2026-12-06T14:18:28Z deployment ready
+real	2m31.224s

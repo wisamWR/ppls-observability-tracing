@@ -1,0 +1,280 @@
+{
+  "result": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "deployment.environment.name",
+              "value": {
+                "stringValue": "local"
+              }
+            },
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "order-service"
+              }
+            },
+            {
+              "key": "service.version",
+              "value": {
+                "stringValue": "0.1.0"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "nodejs"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "3.1.1"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "order-service",
+              "version": "0.1.0"
+            },
+            "spans": [
+              {
+                "traceId": "c307c26b687efe78930efc707710a518",
+                "spanId": "f3cb2e2ff6766ae5",
+                "parentSpanId": "61e0c871976be3df",
+                "flags": 257,
+                "name": "publish_order_created",
+                "kind": 4,
+                "startTimeUnixNano": "1796552837382000000",
+                "endTimeUnixNano": "1796552837389581840",
+                "attributes": [
+                  {
+                    "key": "kafka.message.key",
+                    "value": {
+                      "stringValue": "LT-D-20261206102716-0006"
+                    }
+                  },
+                  {
+                    "key": "kafka.offset",
+                    "value": {
+                      "intValue": "146"
+                    }
+                  },
+                  {
+                    "key": "messaging.destination.name",
+                    "value": {
+                      "stringValue": "orders.created"
+                    }
+                  },
+                  {
+                    "key": "messaging.destination.partition.id",
+                    "value": {
+                      "stringValue": "1"
+                    }
+                  },
+                  {
+                    "key": "messaging.operation.name",
+                    "value": {
+                      "stringValue": "send"
+                    }
+                  },
+                  {
+                    "key": "messaging.operation.type",
+                    "value": {
+                      "stringValue": "send"
+                    }
+                  },
+                  {
+                    "key": "messaging.system",
+                    "value": {
+                      "stringValue": "kafka"
+                    }
+                  }
+                ],
+                "status": {}
+              },
+              {
+                "traceId": "c307c26b687efe78930efc707710a518",
+                "spanId": "61e0c871976be3df",
+                "flags": 257,
+                "name": "POST /orders",
+                "kind": 2,
+                "startTimeUnixNano": "1796552837382000000",
+                "endTimeUnixNano": "1796552837390352727",
+                "attributes": [
+                  {
+                    "key": "http.request.method",
+                    "value": {
+                      "stringValue": "POST"
+                    }
+                  },
+                  {
+                    "key": "http.response.status_code",
+                    "value": {
+                      "intValue": "202"
+                    }
+                  },
+                  {
+                    "key": "http.route",
+                    "value": {
+                      "stringValue": "/orders"
+                    }
+                  },
+                  {
+                    "key": "order.id",
+                    "value": {
+                      "stringValue": "LT-D-20261206102716-0006"
+                    }
+                  },
+                  {
+                    "key": "url.path",
+                    "value": {
+                      "stringValue": "/orders"
+                    }
+                  }
+                ],
+                "status": {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "deployment.environment.name",
+              "value": {
+                "stringValue": "local"
+              }
+            },
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "notification-service"
+              }
+            },
+            {
+              "key": "service.version",
+              "value": {
+                "stringValue": "0.1.0"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "nodejs"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "3.1.1"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "notification-service",
+              "version": "0.1.0"
+            },
+            "spans": [
+              {
+                "traceId": "c307c26b687efe78930efc707710a518",
+                "spanId": "a262b3ddb223419a",
+                "parentSpanId": "f3cb2e2ff6766ae5",
+                "flags": 769,
+                "name": "process_notification",
+                "kind": 5,
+                "startTimeUnixNano": "1796552877208000000",
+                "endTimeUnixNano": "1796552877390334027",
+                "attributes": [
+                  {
+                    "key": "app.queue_delay_ms",
+                    "value": {
+                      "intValue": "39824"
+                    }
+                  },
+                  {
+                    "key": "kafka.message.key",
+                    "value": {
+                      "stringValue": "LT-D-20261206102716-0006"
+                    }
+                  },
+                  {
+                    "key": "kafka.offset",
+                    "value": {
+                      "intValue": "146"
+                    }
+                  },
+                  {
+                    "key": "messaging.consumer.group.name",
+                    "value": {
+                      "stringValue": "notification-service"
+                    }
+                  },
+                  {
+                    "key": "messaging.destination.name",
+                    "value": {
+                      "stringValue": "orders.created"
+                    }
+                  },
+                  {
+                    "key": "messaging.destination.partition.id",
+                    "value": {
+                      "stringValue": "1"
+                    }
+                  },
+                  {
+                    "key": "messaging.operation.name",
+                    "value": {
+                      "stringValue": "process"
+                    }
+                  },
+                  {
+                    "key": "messaging.operation.type",
+                    "value": {
+                      "stringValue": "process"
+                    }
+                  },
+                  {
+                    "key": "messaging.system",
+                    "value": {
+                      "stringValue": "kafka"
+                    }
+                  },
+                  {
+                    "key": "order.id",
+                    "value": {
+                      "stringValue": "LT-D-20261206102716-0006"
+                    }
+                  }
+                ],
+                "status": {}
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

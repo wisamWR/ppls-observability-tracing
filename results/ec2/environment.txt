@@ -1,0 +1,23 @@
+instance-type: t3.small
+placement/availability-zone: us-east-1c
+ami-id: ami-03131b864b200af53
+PRETTY_NAME="Amazon Linux 2023.12.20261204"
+6.18.65-130.183.amzn2023.x86_64
+2
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       811Mi       140Mi       0.0Ki       957Mi       916Mi
+Swap:          2.0Gi       1.0Mi       2.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   20G  5.5G   15G  28% /
+Docker version 25.0.14, build 0bab007
+Docker Compose version v5.8.1
+SERVICE                IMAGE                                             STATUS                    PORTS
+jaeger                 cr.jaegertracing.io/jaegertracing/jaeger:2.23.0   Up 26 minutes             5778-5779/tcp, 9411/tcp, 13132-13133/tcp, 14250/tcp, 0.0.0.0:4317-4318->4317-4318/tcp, [::]:4317-4318->4317-4318/tcp, 0.0.0.0:16686->16686/tcp, [::]:16686->16686/tcp, 14268/tcp
+kafka                  apache/kafka:4.3.2                                Up 26 minutes (healthy)   0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp
+notification-service   ppls-tracing/notification-service:0.1.0           Up 26 minutes             
+order-service          ppls-tracing/order-service:0.1.0                  Up 26 minutes (healthy)   0.0.0.0:5000->5000/tcp, [::]:5000->5000/tcp
+NAME                                  CPU %     MEM USAGE / LIMIT
+ppls-tracing-notification-service-1   0.09%     32.24MiB / 1.865GiB
+ppls-tracing-order-service-1          0.01%     34.79MiB / 1.865GiB
+ppls-tracing-kafka-1                  1.06%     443MiB / 1.865GiB
+ppls-tracing-jaeger-1                 0.14%     26.05MiB / 1.865GiB

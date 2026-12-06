@@ -1,0 +1,388 @@
+{
+  "result": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "deployment.environment.name",
+              "value": {
+                "stringValue": "local"
+              }
+            },
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "order-service"
+              }
+            },
+            {
+              "key": "service.version",
+              "value": {
+                "stringValue": "0.1.0"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "nodejs"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "3.1.1"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "order-service",
+              "version": "0.1.0"
+            },
+            "spans": [
+              {
+                "traceId": "ed20fc7f0d73b9f04c2fd758a059c9c2",
+                "spanId": "9b8156ef16f4285a",
+                "parentSpanId": "caa996961859a5b9",
+                "flags": 257,
+                "name": "publish_order_created",
+                "kind": 4,
+                "startTimeUnixNano": "1796552930400000000",
+                "endTimeUnixNano": "1796552930407988445",
+                "attributes": [
+                  {
+                    "key": "kafka.message.key",
+                    "value": {
+                      "stringValue": "LT-F-20261206102834-0155"
+                    }
+                  },
+                  {
+                    "key": "kafka.offset",
+                    "value": {
+                      "intValue": "211"
+                    }
+                  },
+                  {
+                    "key": "messaging.destination.name",
+                    "value": {
+                      "stringValue": "orders.created"
+                    }
+                  },
+                  {
+                    "key": "messaging.destination.partition.id",
+                    "value": {
+                      "stringValue": "1"
+                    }
+                  },
+                  {
+                    "key": "messaging.operation.name",
+                    "value": {
+                      "stringValue": "send"
+                    }
+                  },
+                  {
+                    "key": "messaging.operation.type",
+                    "value": {
+                      "stringValue": "send"
+                    }
+                  },
+                  {
+                    "key": "messaging.system",
+                    "value": {
+                      "stringValue": "kafka"
+                    }
+                  }
+                ],
+                "status": {}
+              },
+              {
+                "traceId": "ed20fc7f0d73b9f04c2fd758a059c9c2",
+                "spanId": "caa996961859a5b9",
+                "flags": 257,
+                "name": "POST /orders",
+                "kind": 2,
+                "startTimeUnixNano": "1796552930400000000",
+                "endTimeUnixNano": "1796552930408642825",
+                "attributes": [
+                  {
+                    "key": "http.request.method",
+                    "value": {
+                      "stringValue": "POST"
+                    }
+                  },
+                  {
+                    "key": "http.response.status_code",
+                    "value": {
+                      "intValue": "202"
+                    }
+                  },
+                  {
+                    "key": "http.route",
+                    "value": {
+                      "stringValue": "/orders"
+                    }
+                  },
+                  {
+                    "key": "order.id",
+                    "value": {
+                      "stringValue": "LT-F-20261206102834-0155"
+                    }
+                  },
+                  {
+                    "key": "url.path",
+                    "value": {
+                      "stringValue": "/orders"
+                    }
+                  }
+                ],
+                "status": {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "deployment.environment.name",
+              "value": {
+                "stringValue": "local"
+              }
+            },
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "notification-service"
+              }
+            },
+            {
+              "key": "service.version",
+              "value": {
+                "stringValue": "0.1.0"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "nodejs"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "3.1.1"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "notification-service",
+              "version": "0.1.0"
+            },
+            "spans": [
+              {
+                "traceId": "ed20fc7f0d73b9f04c2fd758a059c9c2",
+                "spanId": "dece13dbb3f7c0d4",
+                "parentSpanId": "b7f56bc3ab0ea451",
+                "flags": 257,
+                "name": "publish_order_dlq",
+                "kind": 4,
+                "startTimeUnixNano": "1796552930961000000",
+                "endTimeUnixNano": "1796552930968337301",
+                "attributes": [
+                  {
+                    "key": "error.type",
+                    "value": {
+                      "stringValue": "SimulatedProcessingError"
+                    }
+                  },
+                  {
+                    "key": "kafka.message.key",
+                    "value": {
+                      "stringValue": "LT-F-20261206102834-0155"
+                    }
+                  },
+                  {
+                    "key": "kafka.offset",
+                    "value": {
+                      "intValue": "15"
+                    }
+                  },
+                  {
+                    "key": "messaging.destination.name",
+                    "value": {
+                      "stringValue": "orders.created.dlq"
+                    }
+                  },
+                  {
+                    "key": "messaging.destination.partition.id",
+                    "value": {
+                      "stringValue": "0"
+                    }
+                  },
+                  {
+                    "key": "messaging.operation.name",
+                    "value": {
+                      "stringValue": "send"
+                    }
+                  },
+                  {
+                    "key": "messaging.operation.type",
+                    "value": {
+                      "stringValue": "send"
+                    }
+                  },
+                  {
+                    "key": "messaging.system",
+                    "value": {
+                      "stringValue": "kafka"
+                    }
+                  },
+                  {
+                    "key": "@jaeger@warnings",
+                    "value": {
+                      "arrayValue": {
+                        "values": [
+                          {
+                            "stringValue": "clock skew adjustment disabled; not applying calculated delta of -119.331241ms"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "status": {}
+              },
+              {
+                "traceId": "ed20fc7f0d73b9f04c2fd758a059c9c2",
+                "spanId": "b7f56bc3ab0ea451",
+                "parentSpanId": "9b8156ef16f4285a",
+                "flags": 769,
+                "name": "process_notification",
+                "kind": 5,
+                "startTimeUnixNano": "1796552930723000000",
+                "endTimeUnixNano": "1796552930967674819",
+                "attributes": [
+                  {
+                    "key": "app.queue_delay_ms",
+                    "value": {
+                      "intValue": "323"
+                    }
+                  },
+                  {
+                    "key": "error.type",
+                    "value": {
+                      "stringValue": "SimulatedProcessingError"
+                    }
+                  },
+                  {
+                    "key": "kafka.message.key",
+                    "value": {
+                      "stringValue": "LT-F-20261206102834-0155"
+                    }
+                  },
+                  {
+                    "key": "kafka.offset",
+                    "value": {
+                      "intValue": "211"
+                    }
+                  },
+                  {
+                    "key": "messaging.consumer.group.name",
+                    "value": {
+                      "stringValue": "notification-service"
+                    }
+                  },
+                  {
+                    "key": "messaging.destination.name",
+                    "value": {
+                      "stringValue": "orders.created"
+                    }
+                  },
+                  {
+                    "key": "messaging.destination.partition.id",
+                    "value": {
+                      "stringValue": "1"
+                    }
+                  },
+                  {
+                    "key": "messaging.operation.name",
+                    "value": {
+                      "stringValue": "process"
+                    }
+                  },
+                  {
+                    "key": "messaging.operation.type",
+                    "value": {
+                      "stringValue": "process"
+                    }
+                  },
+                  {
+                    "key": "messaging.system",
+                    "value": {
+                      "stringValue": "kafka"
+                    }
+                  },
+                  {
+                    "key": "order.id",
+                    "value": {
+                      "stringValue": "LT-F-20261206102834-0155"
+                    }
+                  }
+                ],
+                "events": [
+                  {
+                    "timeUnixNano": "1796552930959669122",
+                    "name": "exception",
+                    "attributes": [
+                      {
+                        "key": "exception.message",
+                        "value": {
+                          "stringValue": "simulated notification gateway failure (FAILURE_RATE=0.05)"
+                        }
+                      },
+                      {
+                        "key": "exception.stacktrace",
+                        "value": {
+                          "stringValue": "SimulatedProcessingError: simulated notification gateway failure (FAILURE_RATE=0.05)\n    at sendNotification (/home/shucode/work/ppls-observability-tracing/services/notification-service/src/processing.ts:95:11)\n    at async <anonymous> (/home/shucode/work/ppls-observability-tracing/services/notification-service/src/consumer.ts:103:28)\n    at async Object.eachMessage (/home/shucode/work/ppls-observability-tracing/services/notification-service/src/consumer.ts:72:5)\n    at async #messageProcessor (/home/shucode/work/ppls-observability-tracing/node_modules/@confluentinc/kafka-javascript/lib/kafkajs/_consumer.js:1654:7)\n    at async #worker (/home/shucode/work/ppls-observability-tracing/node_modules/@confluentinc/kafka-javascript/lib/kafkajs/_consumer.js:1853:17)\n    at async Promise.allSettled (index 2)\n    at async /home/shucode/work/ppls-observability-tracing/node_modules/@confluentinc/kafka-javascript/lib/kafkajs/_consumer.js:1992:11\n    at async withWriteLock (/home/shucode/work/ppls-observability-tracing/node_modules/@confluentinc/kafka-javascript/lib/kafkajs/_common.js:1013:16)\n    at async Promise.allSettled (index 0)\n    at async /home/shucode/work/ppls-observability-tracing/node_modules/@confluentinc/kafka-javascript/lib/kafkajs/_common.js:956:9"
+                        }
+                      },
+                      {
+                        "key": "exception.type",
+                        "value": {
+                          "stringValue": "SimulatedProcessingError"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "message": "simulated notification gateway failure (FAILURE_RATE=0.05)",
+                  "code": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

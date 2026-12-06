@@ -3,7 +3,7 @@
 Tugas Mandiri — Pengembangan Perangkat Lunak Scalable (PACS262521)
 Mohammad Wisam Wiraghina
 
-> **Status:** tahap T9 selesai: skrip *deployment* EC2 di `deploy/`, dan telah diuji pada instans EC2 `t3.small` (Amazon Linux 2023) di AWS Academy Learner Lab. Skenario A, E, dan G lulus di lingkungan lokal (terminal dan kontainer profil `app`, T8) maupun di EC2; skenario B, C, D, dan F telah dijalankan dan hasilnya tersimpan di `results/`.
+> **Status:** tahap T10 selesai (sisi repositori): seluruh tahap implementasi T1–T9 selesai, dan bukti pengujian terkumpul di `results/`. Skenario A, E, dan G lulus di lingkungan lokal (terminal dan kontainer profil `app`) maupun di instans EC2 `t3.small` (Amazon Linux 2023) di AWS Academy Learner Lab; skenario B, C, D, dan F dijalankan di lingkungan lokal. Penulisan laporan LaTeX dilakukan oleh penyusun.
 
 ## Ringkasan
 
@@ -41,7 +41,7 @@ POST /orders                     SERVER    order-service
 | `.dockerignore` | Pengecualian *build context* (repositori) untuk kedua Dockerfile | Selesai (T8) |
 | `infra/.env.example` | Contoh seluruh *environment variable* aplikasi | Selesai (T2) |
 | `scripts/` | `smoke-telemetry.ts` (T3), `load-test.ts` dan `analyze-latency.ts` (skenario B, C, D, F), `scenarios.ts` (definisi skenario, persentil, CSV) | Selesai (T7) |
-| `results/` | Hasil uji per skenario: `run.json`, `requests.csv`, `latency.csv`, `summary.json` | Selesai (T7) |
+| `results/` | Hasil uji per skenario: `run.json`, `requests.csv`, `latency.csv`, `summary.json`, ekspor JSON *trace* acuan (`traces/`); `results/ec2/` berisi bukti *deployment* EC2 (log `setup-ec2.sh` dan `verify-ec2.sh`, lingkungan, *trace* A/E) | Selesai (T7, T10) |
 | `deploy/` | `setup-ec2.sh` (instalasi idempoten di EC2 Amazon Linux 2023), `verify-ec2.sh` (pemeriksaan skenario A, E, G), `README.md` (panduan Learner Lab) | Selesai (T9) |
 
 ## Prasyarat
@@ -282,6 +282,7 @@ npm run analyze-latency -- B    # ambil trace dari Jaeger, hitung persentil
 | `requests.csv` | Satu baris per permintaan: `order_id`, waktu kirim, status, latensi *client*, `trace_id`, partisi |
 | `latency.csv` | Satu baris per *trace* lengkap: kelima metrik (ms), status, jenis error, jumlah *span* DLQ |
 | `summary.json` | Jumlah *trace* (lengkap, error, per jenis error, dengan *span* DLQ) dan statistik per metrik |
+| `traces/*.json` | Ekspor OTLP JSON *trace* acuan dari `GET /api/v3/traces/{id}` (median dan maksimum *queueing delay*, contoh error), cadangan karena Jaeger menyimpan data di memori |
 
 ### Hasil (lokal)
 

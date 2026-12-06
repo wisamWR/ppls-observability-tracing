@@ -1,0 +1,13 @@
+# Build context is the repository root (see services/*/Dockerfile).
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+.git
+docs
+laporan
+results
+deploy
+infra/.env
+**/.env
+*.md
+!README.md

@@ -3,7 +3,7 @@
 Tugas Mandiri — Pengembangan Perangkat Lunak Scalable (PACS262521)
 Mohammad Wisam Wiraghina
 
-> **Status:** tahap T7 selesai (uji beban dan analisis latensi). Skenario A dan E lulus; skenario B, C, D, dan F telah dijalankan dan hasilnya tersimpan di `results/`. Dockerfile dan profil `app` (T8) belum dibuat.
+> **Status:** tahap T8 selesai (Dockerfile dan profil Compose `app`). Skenario A dan E lulus, baik dengan layanan di terminal maupun di kontainer; skenario B, C, D, dan F telah dijalankan dan hasilnya tersimpan di `results/`. Skrip *deployment* EC2 (T9) belum dibuat.
 
 ## Ringkasan
 
@@ -35,9 +35,10 @@ POST /orders                     SERVER    order-service
 |---|---|---|
 | `package.json`, `tsconfig*.json`, `eslint.config.js` | Konfigurasi *npm workspaces*, TypeScript (*project references*), dan ESLint | Selesai (T1) |
 | `packages/shared/` | Modul bersama: telemetri, logger, *carrier* dan *factory* Kafka, konfigurasi | Selesai (T3) |
-| `services/order-service/` | Express 5: `POST /orders`, `GET /healthz`, Kafka *producer* | Selesai (T4) |
-| `services/notification-service/` | Kafka *consumer*: *extract* konteks, *span* CONSUMER, log JSON, *commit* manual, validasi, kegagalan acak, DLQ (`publish_order_dlq`) | Selesai (T6) |
-| `infra/docker-compose.yml` | Kafka (KRaft), `kafka-init`, Jaeger v2, Kafka UI (profil `ui`) | Selesai (T2) |
+| `services/order-service/` | Express 5: `POST /orders`, `GET /healthz`, Kafka *producer*; `Dockerfile` | Selesai (T4, T8) |
+| `services/notification-service/` | Kafka *consumer*: *extract* konteks, *span* CONSUMER, log JSON, *commit* manual, validasi, kegagalan acak, DLQ (`publish_order_dlq`); `Dockerfile` | Selesai (T6, T8) |
+| `infra/docker-compose.yml` | Kafka (KRaft), `kafka-init`, Jaeger v2, Kafka UI (profil `ui`), kedua layanan (profil `app`) | Selesai (T2, T8) |
+| `.dockerignore` | Pengecualian *build context* (repositori) untuk kedua Dockerfile | Selesai (T8) |
 | `infra/.env.example` | Contoh seluruh *environment variable* aplikasi | Selesai (T2) |
 | `scripts/` | `smoke-telemetry.ts` (T3), `load-test.ts` dan `analyze-latency.ts` (skenario B, C, D, F), `scenarios.ts` (definisi skenario, persentil, CSV) | Selesai (T7) |
 | `results/` | Hasil uji per skenario: `run.json`, `requests.csv`, `latency.csv`, `summary.json` | Selesai (T7) |
@@ -70,6 +71,7 @@ Saat pengembangan, `npm run dev -w services/<nama-layanan>` menjalankan kode sum
 | `kafka-init` | `apache/kafka:4.3.2` | — | Membuat `orders.created` (3 partisi, retensi 1 hari) dan `orders.created.dlq` (1 partisi, retensi 7 hari), lalu berhenti |
 | `jaeger` | `cr.jaegertracing.io/jaegertracing/jaeger:2.23.0` | 16686, 4317, 4318 | Penyimpanan *in-memory*; OTLP gRPC/HTTP |
 | `kafka-ui` (profil `ui`) | `kafbat/kafka-ui:v1.5.0` | 8080 | Opsional |
+| `order-service`, `notification-service` (profil `app`) | dibangun dari `services/*/Dockerfile` | 5000 | Untuk *deployment* EC2; lihat bagian Menjalankan dalam Kontainer |
 
 Menjalankan dan memeriksa (PowerShell maupun bash):
 
@@ -314,6 +316,27 @@ Catatan:
 - **C.** *Queueing delay* mendominasi latensi *end-to-end* (P95 ±23,7 detik dibandingkan waktu pemrosesan P95 ±0,3 detik): 300 pesan masuk dalam ±0,7 detik, sedangkan *backlog* baru habis ±26 detik kemudian (*throughput* terukur ±11 pesan/detik). Pembagian partisi tidak merata (110/99/91 pesan), sehingga partisi terpadat menentukan ekor latensi; selain waktu proses ±180 ms, setiap pesan juga menanggung *commit offset* sinkron dan pengambilan pesan berikutnya. Satu *trace* memiliki *queueing delay* negatif (−25,9 ms): *consumer* sudah menerima pesan (`app.queue_delay_ms` = 9 ms) sebelum *span* `publish_order_created` berakhir, karena *callback* konfirmasi *broker* tertunda di *event loop* Order Service yang sedang melayani 50 permintaan bersamaan. Kedua layanan memakai jam yang sama, sehingga hal ini bukan *clock skew*. Nilai mentah dipertahankan.
 - **D.** *Consumer* dijalankan kembali ±40 detik setelah pengiriman; seluruh 50 pesan tetap diproses dengan *queueing delay* 38,5–42,8 detik, sedangkan waktu pemrosesan tidak berubah.
 - **F.** 12 dari 200 *trace* (6%) berstatus `ERROR` dengan `SimulatedProcessingError`; jumlah ini sama dengan jumlah *span* `publish_order_dlq` (12) dan jumlah pesan baru di `orders.created.dlq` (12). Nilai harapan 5% (10 pesan) masih dalam variasi binomial (simpangan baku ±3).
+
+## Menjalankan dalam Kontainer (profil `app`)
+
+Profil `app` menjalankan kedua layanan sebagai kontainer di jaringan Docker yang sama dengan Kafka dan Jaeger. Profil ini ditujukan untuk *deployment* EC2; saat pengembangan lokal, layanan tetap dijalankan di terminal. Hentikan terlebih dahulu layanan yang berjalan di terminal (port 5000 dan *consumer group* yang sama), lalu jalankan (PowerShell maupun bash):
+
+```
+docker compose -f infra/docker-compose.yml --profile app up -d --build
+docker compose -f infra/docker-compose.yml --profile app ps
+docker compose -f infra/docker-compose.yml logs -f notification-service
+```
+
+| Aspek | Keterangan |
+|---|---|
+| Image | *Multi-stage* dari `node:24.23.0-trixie-slim`: tahap pertama mengompilasi `packages/shared` dan layanan dengan `tsc`, tahap kedua hanya memuat dependensi produksi dan hasil kompilasi (±300 MB per image). *Build context* adalah akar repositori. |
+| Alamat Kafka dan OTLP | Ditetapkan di `docker-compose.yml` menjadi `kafka:29092` dan `http://jaeger:4317` (*listener* internal), sehingga nilai `localhost` pada `infra/.env` tidak berpengaruh pada kontainer. |
+| Variabel lain | `DEPLOYMENT_ENV`, `FAILURE_RATE`, `PROCESSING_DELAY_*`, `LOG_LEVEL`, nama topik, dan *consumer group* diambil dari `infra/.env` (substitusi variabel Compose) dengan nilai bawaan yang sama seperti bagian 12 rancangan. |
+| Urutan start | Kedua layanan menunggu `kafka-init` selesai dengan sukses (topik sudah ada). |
+| Kesehatan | `order-service` memiliki *healthcheck* `GET /healthz`. |
+| Penghentian | `docker compose stop` mengirim `SIGTERM`; *consumer* keluar dari *group*, *producer* ditutup, dan *span* yang tersisa dikirim sebelum proses berakhir (kode keluar 0). Kontainer berjalan sebagai pengguna `node` (bukan root) dengan `init: true`. |
+
+Untuk mengirim beban ke kontainer, `npm run load-test` dan `npm run analyze-latency` tetap dijalankan dari *host* karena port 5000, 9092, dan 16686 dipublikasikan.
 
 ## Rencana Menjalankan (setelah implementasi)
 

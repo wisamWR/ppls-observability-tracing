@@ -1,16 +1,834 @@
-[setup-ec2] 2026-12-06T14:15:57Z installing packages: docker git
-[setup-ec2] 2026-12-06T14:16:58Z installing docker-compose from https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64
-[setup-ec2] 2026-12-06T14:16:58Z installing docker-buildx from https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-amd64
-[setup-ec2] 2026-12-06T14:16:59Z enabling and starting docker
-[setup-ec2] 2026-12-06T14:17:01Z Docker Compose version v5.8.1, github.com/docker/buildx v0.39.1
-[setup-ec2] 2026-12-06T14:17:01Z added ec2-user to the docker group (takes effect at the next login)
-[setup-ec2] 2026-12-06T14:17:01Z creating 2048 MB swap file
-[setup-ec2] 2026-12-06T14:17:16Z swap enabled
-[setup-ec2] 2026-12-06T14:17:16Z using copy without .git at /opt/ppls-observability-tracing
-[setup-ec2] 2026-12-06T14:17:16Z deploying commit (no git metadata)
-[setup-ec2] 2026-12-06T14:17:17Z created infra/.env from infra/.env.example
-[setup-ec2] 2026-12-06T14:17:17Z infra/.env: DEPLOYMENT_ENV=aws FAILURE_RATE=0
-[setup-ec2] 2026-12-06T14:17:17Z docker compose --profile app up -d --build (first build takes a few minutes)
-[setup-ec2] 2026-12-06T14:18:24Z waiting for the Order Service (timeout 300s)
-[setup-ec2] 2026-12-06T14:18:28Z deployment ready
-real	2m31.224s
+[setup-ec2] 2026-12-08T23:38:59Z installing packages: docker git
+
+Installed:
+  container-selinux-4:2.245.0-1.amzn2023.noarch                                 
+  containerd-2.3.7-1.amzn2023.0.4.x86_64                                        
+  docker-25.0.18-1.amzn2023.0.4.x86_64                                          
+  git-2.50.1-1.amzn2023.0.2.x86_64                                              
+  git-core-2.50.1-1.amzn2023.0.2.x86_64                                         
+  git-core-doc-2.50.1-1.amzn2023.0.2.noarch                                     
+  iptables-libs-1.8.8-3.amzn2023.0.2.x86_64                                     
+  iptables-nft-1.8.8-3.amzn2023.0.2.x86_64                                      
+  libcgroup-3.0-1.amzn2023.0.1.x86_64                                           
+  libnetfilter_conntrack-1.0.8-2.amzn2023.0.2.x86_64                            
+  libnfnetlink-1.0.1-19.amzn2023.0.2.x86_64                                     
+  libnftnl-1.2.2-2.amzn2023.0.2.x86_64                                          
+  perl-Error-1:0.17030-2.amzn2023.0.1.noarch                                    
+  perl-File-Find-1.37-477.amzn2023.0.11.noarch                                  
+  perl-Git-2.50.1-1.amzn2023.0.2.noarch                                         
+  perl-TermReadKey-2.38-9.amzn2023.0.3.x86_64                                   
+  perl-lib-0.65-477.amzn2023.0.11.x86_64                                        
+  pigz-2.5-1.amzn2023.0.4.x86_64                                                
+  runc-1.4.3-1.amzn2023.0.3.x86_64                                              
+
+[setup-ec2] 2026-12-08T23:40:06Z installing docker-compose from https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64
+[setup-ec2] 2026-12-08T23:40:07Z installing docker-buildx from https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-amd64
+[setup-ec2] 2026-12-08T23:40:08Z enabling and starting docker
+Created symlink /etc/systemd/system/multi-user.target.wants/docker.service → /usr/lib/systemd/system/docker.service.
+[setup-ec2] 2026-12-08T23:40:09Z Docker Compose version v5.8.1, github.com/docker/buildx v0.39.1
+[setup-ec2] 2026-12-08T23:40:09Z added ec2-user to the docker group (takes effect at the next login)
+[setup-ec2] 2026-12-08T23:40:09Z creating 2048 MB swap file
+[setup-ec2] 2026-12-08T23:40:25Z swap enabled
+[setup-ec2] 2026-12-08T23:40:25Z using copy without .git at /opt/ppls-observability-tracing
+[setup-ec2] 2026-12-08T23:40:25Z deploying commit (no git metadata)
+[setup-ec2] 2026-12-08T23:40:25Z created infra/.env from infra/.env.example
+[setup-ec2] 2026-12-08T23:40:25Z infra/.env: DEPLOYMENT_ENV=aws FAILURE_RATE=0
+[setup-ec2] 2026-12-08T23:40:25Z docker compose --profile app up -d --build (first build takes a few minutes)
+ Image apache/kafka:4.3.2 Pulling 
+ Image apache/kafka:4.3.2 Pulling 
+ Image cr.jaegertracing.io/jaegertracing/jaeger:2.23.0 Pulling 
+ e2de96513ba9 Pulling fs layer 0B
+ 8d3daccf082f Pulling fs layer 0B
+ 2242b49db976 Pulling fs layer 0B
+ b3405c83ad56 Pulling fs layer 0B
+ 5abc2579d091 Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ 39eed052c4e0 Pulling fs layer 0B
+ ed89b162f41a Pulling fs layer 0B
+ 48a4953bb0ea Pulling fs layer 0B
+ 4fbc56fa9d5a Pulling fs layer 0B
+ bfa132712752 Pulling fs layer 0B
+ 6e28a5aaf1e7 Pulling fs layer 0B
+ b3405c83ad56 Waiting 0B
+ 4f4fb700ef54 Waiting 0B
+ 5abc2579d091 Waiting 0B
+ 39eed052c4e0 Waiting 0B
+ ed89b162f41a Waiting 0B
+ 48a4953bb0ea Waiting 0B
+ 4fbc56fa9d5a Waiting 0B
+ bfa132712752 Waiting 0B
+ 6e28a5aaf1e7 Waiting 0B
+ e2de96513ba9 Pulling fs layer 0B
+ 8d3daccf082f Pulling fs layer 0B
+ 2242b49db976 Pulling fs layer 0B
+ b3405c83ad56 Pulling fs layer 0B
+ 5abc2579d091 Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ 39eed052c4e0 Pulling fs layer 0B
+ ed89b162f41a Pulling fs layer 0B
+ 48a4953bb0ea Pulling fs layer 0B
+ 4fbc56fa9d5a Pulling fs layer 0B
+ bfa132712752 Pulling fs layer 0B
+ 6e28a5aaf1e7 Pulling fs layer 0B
+ 6e28a5aaf1e7 Waiting 0B
+ b3405c83ad56 Waiting 0B
+ 5abc2579d091 Waiting 0B
+ 4f4fb700ef54 Waiting 0B
+ 39eed052c4e0 Waiting 0B
+ ed89b162f41a Waiting 0B
+ 48a4953bb0ea Waiting 0B
+ 4fbc56fa9d5a Waiting 0B
+ bfa132712752 Waiting 0B
+ e2de96513ba9 Downloading 50.65kB
+ e2de96513ba9 Downloading 50.65kB
+ e2de96513ba9 Verifying Checksum 0B
+ e2de96513ba9 Verifying Checksum 0B
+ e2de96513ba9 Download complete 0B
+ e2de96513ba9 Download complete 0B
+ e2de96513ba9 Extracting 65.54kB
+ e2de96513ba9 Extracting 65.54kB
+ 2242b49db976 Downloading 539.7kB
+ 8d3daccf082f Downloading 185kB
+ 8d3daccf082f Downloading 185kB
+ 2242b49db976 Downloading 539.7kB
+ b3405c83ad56 Downloading 128B
+ b3405c83ad56 Downloading 128B
+ b3405c83ad56 Verifying Checksum 0B
+ b3405c83ad56 Download complete 0B
+ b3405c83ad56 Verifying Checksum 0B
+ b3405c83ad56 Download complete 0B
+ 2242b49db976 Downloading 8.616MB
+ 2242b49db976 Downloading 8.616MB
+ 8d3daccf082f Downloading 7.234MB
+ 8d3daccf082f Downloading 7.234MB
+ 2242b49db976 Downloading 17.26MB
+ 8d3daccf082f Downloading 15.52MB
+ e2de96513ba9 Extracting 786.4kB
+ 8d3daccf082f Downloading 15.52MB
+ e2de96513ba9 Extracting 786.4kB
+ 2242b49db976 Downloading 17.26MB
+ 8d3daccf082f Verifying Checksum 0B
+ 8d3daccf082f Verifying Checksum 0B
+ 8d3daccf082f Download complete 0B
+ 8d3daccf082f Download complete 0B
+ 5abc2579d091 Downloading 2.463kB
+ 5abc2579d091 Downloading 2.463kB
+ 5abc2579d091 Verifying Checksum 0B
+ 5abc2579d091 Verifying Checksum 0B
+ 5abc2579d091 Download complete 0B
+ 5abc2579d091 Download complete 0B
+ e2de96513ba9 Extracting 1.507MB
+ e2de96513ba9 Extracting 1.507MB
+ 2242b49db976 Downloading 25.37MB
+ 2242b49db976 Downloading 25.37MB
+ 4f4fb700ef54 Downloading 32B
+ 4f4fb700ef54 Downloading 32B
+ 4f4fb700ef54 Verifying Checksum 0B
+ 4f4fb700ef54 Verifying Checksum 0B
+ 4f4fb700ef54 Download complete 0B
+ 4f4fb700ef54 Download complete 0B
+ ed89b162f41a Downloading 3kB
+ ed89b162f41a Downloading 3kB
+ ed89b162f41a Verifying Checksum 0B
+ ed89b162f41a Download complete 0B
+ ed89b162f41a Verifying Checksum 0B
+ ed89b162f41a Download complete 0B
+ e2de96513ba9 Extracting 2.949MB
+ e2de96513ba9 Extracting 2.949MB
+ 2242b49db976 Downloading 34MB
+ 2242b49db976 Downloading 34MB
+ 39eed052c4e0 Downloading 539.8kB
+ 39eed052c4e0 Downloading 539.8kB
+ 2242b49db976 Downloading 42.04MB
+ e2de96513ba9 Extracting 3.539MB
+ 2242b49db976 Downloading 42.04MB
+ e2de96513ba9 Extracting 3.539MB
+ 48a4953bb0ea Downloading 150.2kB
+ 39eed052c4e0 Downloading 7.555MB
+ 48a4953bb0ea Downloading 150.2kB
+ 39eed052c4e0 Downloading 7.555MB
+ e2de96513ba9 Extracting 3.85MB
+ e2de96513ba9 Extracting 3.85MB
+ e2de96513ba9 Extracting 3.85MB
+ e2de96513ba9 Extracting 3.85MB
+ 2242b49db976 Downloading 47.45MB
+ 2242b49db976 Downloading 47.45MB
+ 48a4953bb0ea Downloading 7.692MB
+ 48a4953bb0ea Downloading 7.692MB
+ 39eed052c4e0 Downloading 14.03MB
+ 39eed052c4e0 Downloading 14.03MB
+ 2242b49db976 Verifying Checksum 0B
+ 2242b49db976 Verifying Checksum 0B
+ 2242b49db976 Download complete 0B
+ 2242b49db976 Download complete 0B
+ 48a4953bb0ea Downloading 14.35MB
+ 48a4953bb0ea Downloading 14.35MB
+ e2de96513ba9 Pull complete 0B
+ 48a4953bb0ea Verifying Checksum 0B
+ 48a4953bb0ea Verifying Checksum 0B
+ 48a4953bb0ea Download complete 0B
+ e2de96513ba9 Pull complete 0B
+ 48a4953bb0ea Download complete 0B
+ 8d3daccf082f Extracting 196.6kB
+ 8d3daccf082f Extracting 196.6kB
+ 39eed052c4e0 Downloading 21.05MB
+ 39eed052c4e0 Downloading 21.05MB
+ 39eed052c4e0 Downloading 32.92MB
+ 39eed052c4e0 Downloading 32.92MB
+ bfa132712752 Downloading 2.279kB
+ bfa132712752 Downloading 2.279kB
+ bfa132712752 Verifying Checksum 0B
+ bfa132712752 Download complete 0B
+ bfa132712752 Verifying Checksum 0B
+ bfa132712752 Download complete 0B
+ 4fbc56fa9d5a Downloading 85.49kB
+ 4fbc56fa9d5a Downloading 85.49kB
+ e2de96513ba9 Already exists 0B
+ 0e7bc690baf4 Pulling fs layer 0B
+ fe3b344ae923 Pulling fs layer 0B
+ c70b461de3f9 Pulling fs layer 0B
+ a88a43a390fe Pulling fs layer 0B
+ 0e7bc690baf4 Waiting 0B
+ fe3b344ae923 Waiting 0B
+ c70b461de3f9 Waiting 0B
+ a88a43a390fe Waiting 0B
+ 8d3daccf082f Extracting 983kB
+ 8d3daccf082f Extracting 983kB
+ 39eed052c4e0 Downloading 38.27MB
+ 39eed052c4e0 Downloading 38.27MB
+ 6e28a5aaf1e7 Downloading 1.574kB
+ 6e28a5aaf1e7 Downloading 1.574kB
+ 6e28a5aaf1e7 Verifying Checksum 0B
+ 6e28a5aaf1e7 Verifying Checksum 0B
+ 6e28a5aaf1e7 Download complete 0B
+ 6e28a5aaf1e7 Download complete 0B
+ 4fbc56fa9d5a Downloading 5.83MB
+ 4fbc56fa9d5a Downloading 5.83MB
+ 4fbc56fa9d5a Verifying Checksum 0B
+ 4fbc56fa9d5a Verifying Checksum 0B
+ 4fbc56fa9d5a Download complete 0B
+ 4fbc56fa9d5a Download complete 0B
+ 8d3daccf082f Extracting 1.376MB
+ 8d3daccf082f Extracting 1.376MB
+ 39eed052c4e0 Downloading 46.9MB
+ 39eed052c4e0 Downloading 46.9MB
+ 8d3daccf082f Extracting 2.753MB
+ 8d3daccf082f Extracting 2.753MB
+ 39eed052c4e0 Downloading 53.38MB
+ 39eed052c4e0 Downloading 53.38MB
+ 0e7bc690baf4 Downloading 16.38kB
+ 0e7bc690baf4 Downloading 104.5kB
+ 0e7bc690baf4 Verifying Checksum 0B
+ 0e7bc690baf4 Download complete 0B
+ 0e7bc690baf4 Extracting 32.77kB
+ 0e7bc690baf4 Extracting 104.5kB
+ fe3b344ae923 Downloading 8.422kB
+ fe3b344ae923 Downloading 20.2kB
+ 39eed052c4e0 Downloading 62.01MB
+ 39eed052c4e0 Downloading 62.01MB
+ fe3b344ae923 Verifying Checksum 0B
+ fe3b344ae923 Download complete 0B
+ 8d3daccf082f Extracting 4.129MB
+ 8d3daccf082f Extracting 4.129MB
+ 0e7bc690baf4 Pull complete 0B
+ fe3b344ae923 Extracting 20.2kB
+ fe3b344ae923 Pull complete 0B
+ 39eed052c4e0 Downloading 69.52MB
+ 8d3daccf082f Extracting 5.505MB
+ 8d3daccf082f Extracting 5.505MB
+ 39eed052c4e0 Downloading 69.52MB
+ 39eed052c4e0 Downloading 77.61MB
+ 39eed052c4e0 Downloading 77.61MB
+ 8d3daccf082f Extracting 7.274MB
+ 8d3daccf082f Extracting 7.274MB
+ a88a43a390fe Downloading 291B
+ a88a43a390fe Verifying Checksum 0B
+ a88a43a390fe Download complete 0B
+ c70b461de3f9 Downloading 538.1kB
+ 39eed052c4e0 Downloading 86.23MB
+ 39eed052c4e0 Downloading 86.23MB
+ 8d3daccf082f Extracting 8.454MB
+ 8d3daccf082f Extracting 8.454MB
+ c70b461de3f9 Downloading 9.172MB
+ 39eed052c4e0 Downloading 92.17MB
+ 8d3daccf082f Extracting 9.044MB
+ 39eed052c4e0 Downloading 92.17MB
+ 8d3daccf082f Extracting 9.044MB
+ 39eed052c4e0 Downloading 99.73MB
+ 39eed052c4e0 Downloading 99.73MB
+ 8d3daccf082f Extracting 10.22MB
+ 8d3daccf082f Extracting 10.22MB
+ c70b461de3f9 Downloading 15.64MB
+ 8d3daccf082f Extracting 10.81MB
+ 8d3daccf082f Extracting 10.81MB
+ 39eed052c4e0 Downloading 107.2MB
+ 39eed052c4e0 Downloading 107.2MB
+ c70b461de3f9 Downloading 23.72MB
+ 39eed052c4e0 Downloading 113.2MB
+ 39eed052c4e0 Downloading 113.2MB
+ 8d3daccf082f Extracting 11.01MB
+ 8d3daccf082f Extracting 11.01MB
+ c70b461de3f9 Downloading 29.65MB
+ 39eed052c4e0 Downloading 119.1MB
+ 39eed052c4e0 Downloading 119.1MB
+ 8d3daccf082f Extracting 11.8MB
+ 8d3daccf082f Extracting 11.8MB
+ c70b461de3f9 Downloading 35.58MB
+ 39eed052c4e0 Downloading 126.6MB
+ 39eed052c4e0 Downloading 126.6MB
+ 8d3daccf082f Extracting 12.78MB
+ 8d3daccf082f Extracting 12.78MB
+ c70b461de3f9 Downloading 42.6MB
+ 39eed052c4e0 Downloading 132.6MB
+ 39eed052c4e0 Downloading 132.6MB
+ c70b461de3f9 Downloading 50.15MB
+ 8d3daccf082f Extracting 13.37MB
+ 8d3daccf082f Extracting 13.37MB
+ c70b461de3f9 Verifying Checksum 0B
+ c70b461de3f9 Download complete 0B
+ 39eed052c4e0 Downloading 141.7MB
+ 39eed052c4e0 Downloading 141.7MB
+ 39eed052c4e0 Verifying Checksum 0B
+ 39eed052c4e0 Verifying Checksum 0B
+ 39eed052c4e0 Download complete 0B
+ 39eed052c4e0 Download complete 0B
+ c70b461de3f9 Extracting 557.1kB
+ 8d3daccf082f Extracting 14.55MB
+ 8d3daccf082f Extracting 14.55MB
+ c70b461de3f9 Extracting 2.228MB
+ 8d3daccf082f Extracting 16.52MB
+ 8d3daccf082f Extracting 16.52MB
+ c70b461de3f9 Extracting 4.456MB
+ 8d3daccf082f Extracting 16.97MB
+ 8d3daccf082f Extracting 16.97MB
+ c70b461de3f9 Extracting 6.128MB
+ c70b461de3f9 Extracting 8.356MB
+ 8d3daccf082f Pull complete 0B
+ 8d3daccf082f Pull complete 0B
+ c70b461de3f9 Extracting 10.58MB
+ 2242b49db976 Extracting 557.1kB
+ 2242b49db976 Extracting 557.1kB
+ c70b461de3f9 Extracting 12.81MB
+ 2242b49db976 Extracting 2.785MB
+ 2242b49db976 Extracting 2.785MB
+ c70b461de3f9 Extracting 15.6MB
+ 2242b49db976 Extracting 5.014MB
+ 2242b49db976 Extracting 5.014MB
+ c70b461de3f9 Extracting 16.15MB
+ 2242b49db976 Extracting 6.685MB
+ 2242b49db976 Extracting 6.685MB
+ c70b461de3f9 Extracting 18.94MB
+ 2242b49db976 Extracting 8.356MB
+ 2242b49db976 Extracting 8.356MB
+ c70b461de3f9 Extracting 21.73MB
+ 2242b49db976 Extracting 10.58MB
+ 2242b49db976 Extracting 10.58MB
+ c70b461de3f9 Extracting 23.4MB
+ 2242b49db976 Extracting 12.26MB
+ 2242b49db976 Extracting 12.26MB
+ c70b461de3f9 Extracting 25.07MB
+ 2242b49db976 Extracting 13.93MB
+ 2242b49db976 Extracting 13.93MB
+ c70b461de3f9 Extracting 26.74MB
+ 2242b49db976 Extracting 16.15MB
+ 2242b49db976 Extracting 16.15MB
+ c70b461de3f9 Extracting 29.52MB
+ 2242b49db976 Extracting 18.38MB
+ 2242b49db976 Extracting 18.38MB
+ c70b461de3f9 Extracting 33.42MB
+ 2242b49db976 Extracting 20.05MB
+ 2242b49db976 Extracting 20.05MB
+ c70b461de3f9 Extracting 37.32MB
+ 2242b49db976 Extracting 21.73MB
+ 2242b49db976 Extracting 21.73MB
+ c70b461de3f9 Extracting 41.78MB
+ 2242b49db976 Extracting 23.4MB
+ 2242b49db976 Extracting 23.4MB
+ c70b461de3f9 Extracting 46.24MB
+ 2242b49db976 Extracting 25.07MB
+ 2242b49db976 Extracting 25.07MB
+ c70b461de3f9 Extracting 50.69MB
+ 2242b49db976 Extracting 26.74MB
+ 2242b49db976 Extracting 26.74MB
+ c70b461de3f9 Extracting 52.36MB
+ 2242b49db976 Extracting 28.41MB
+ 2242b49db976 Extracting 28.41MB
+ c70b461de3f9 Extracting 52.73MB
+ c70b461de3f9 Pull complete 0B
+ a88a43a390fe Extracting 291B
+ a88a43a390fe Extracting 291B
+ a88a43a390fe Pull complete 0B
+ Image cr.jaegertracing.io/jaegertracing/jaeger:2.23.0 Pulled 
+ 2242b49db976 Extracting 30.64MB
+ 2242b49db976 Extracting 30.64MB
+ 2242b49db976 Extracting 32.87MB
+ 2242b49db976 Extracting 32.87MB
+ 2242b49db976 Extracting 35.65MB
+ 2242b49db976 Extracting 35.65MB
+ 2242b49db976 Extracting 37.32MB
+ 2242b49db976 Extracting 37.32MB
+ 2242b49db976 Extracting 40.11MB
+ 2242b49db976 Extracting 40.11MB
+ 2242b49db976 Extracting 41.78MB
+ 2242b49db976 Extracting 41.78MB
+ 2242b49db976 Extracting 44.56MB
+ 2242b49db976 Extracting 44.56MB
+ 2242b49db976 Extracting 47.35MB
+ 2242b49db976 Extracting 47.35MB
+ 2242b49db976 Extracting 50.69MB
+ 2242b49db976 Extracting 50.69MB
+ 2242b49db976 Extracting 53.26MB
+ 2242b49db976 Extracting 53.26MB
+ 2242b49db976 Pull complete 0B
+ 2242b49db976 Pull complete 0B
+ b3405c83ad56 Extracting 128B
+ b3405c83ad56 Extracting 128B
+ b3405c83ad56 Extracting 128B
+ b3405c83ad56 Extracting 128B
+ b3405c83ad56 Pull complete 0B
+ b3405c83ad56 Pull complete 0B
+ 5abc2579d091 Extracting 2.463kB
+ 5abc2579d091 Extracting 2.463kB
+ 5abc2579d091 Extracting 2.463kB
+ 5abc2579d091 Extracting 2.463kB
+ 5abc2579d091 Pull complete 0B
+ 5abc2579d091 Pull complete 0B
+ 4f4fb700ef54 Extracting 32B
+ 4f4fb700ef54 Extracting 32B
+ 4f4fb700ef54 Extracting 32B
+ 4f4fb700ef54 Extracting 32B
+ 4f4fb700ef54 Pull complete 0B
+ 4f4fb700ef54 Pull complete 0B
+ 39eed052c4e0 Extracting 557.1kB
+ 39eed052c4e0 Extracting 557.1kB
+ 39eed052c4e0 Extracting 3.899MB
+ 39eed052c4e0 Extracting 3.899MB
+ 39eed052c4e0 Extracting 10.58MB
+ 39eed052c4e0 Extracting 10.58MB
+ 39eed052c4e0 Extracting 18.94MB
+ 39eed052c4e0 Extracting 18.94MB
+ 39eed052c4e0 Extracting 27.85MB
+ 39eed052c4e0 Extracting 27.85MB
+ 39eed052c4e0 Extracting 36.77MB
+ 39eed052c4e0 Extracting 36.77MB
+ 39eed052c4e0 Extracting 47.35MB
+ 39eed052c4e0 Extracting 47.35MB
+ 39eed052c4e0 Extracting 58.49MB
+ 39eed052c4e0 Extracting 58.49MB
+ 39eed052c4e0 Extracting 70.19MB
+ 39eed052c4e0 Extracting 70.19MB
+ 39eed052c4e0 Extracting 80.22MB
+ 39eed052c4e0 Extracting 80.22MB
+ 39eed052c4e0 Extracting 90.8MB
+ 39eed052c4e0 Extracting 90.8MB
+ 39eed052c4e0 Extracting 101.9MB
+ 39eed052c4e0 Extracting 101.9MB
+ 39eed052c4e0 Extracting 113.6MB
+ 39eed052c4e0 Extracting 113.6MB
+ 39eed052c4e0 Extracting 122.6MB
+ 39eed052c4e0 Extracting 122.6MB
+ 39eed052c4e0 Extracting 132.6MB
+ 39eed052c4e0 Extracting 132.6MB
+ 39eed052c4e0 Extracting 138.1MB
+ 39eed052c4e0 Extracting 138.1MB
+ 39eed052c4e0 Extracting 140.4MB
+ 39eed052c4e0 Extracting 140.4MB
+ 39eed052c4e0 Extracting 142.9MB
+ 39eed052c4e0 Extracting 142.9MB
+ 39eed052c4e0 Pull complete 0B
+ 39eed052c4e0 Pull complete 0B
+ ed89b162f41a Extracting 3kB
+ ed89b162f41a Extracting 3kB
+ ed89b162f41a Extracting 3kB
+ ed89b162f41a Extracting 3kB
+ ed89b162f41a Pull complete 0B
+ ed89b162f41a Pull complete 0B
+ 48a4953bb0ea Extracting 163.8kB
+ 48a4953bb0ea Extracting 163.8kB
+ 48a4953bb0ea Extracting 1.311MB
+ 48a4953bb0ea Extracting 1.311MB
+ 48a4953bb0ea Extracting 2.458MB
+ 48a4953bb0ea Extracting 2.458MB
+ 48a4953bb0ea Extracting 5.243MB
+ 48a4953bb0ea Extracting 5.243MB
+ 48a4953bb0ea Extracting 8.684MB
+ 48a4953bb0ea Extracting 8.684MB
+ 48a4953bb0ea Extracting 12.45MB
+ 48a4953bb0ea Extracting 12.45MB
+ 48a4953bb0ea Extracting 14.63MB
+ 48a4953bb0ea Extracting 14.63MB
+ 48a4953bb0ea Pull complete 0B
+ 48a4953bb0ea Pull complete 0B
+ 4fbc56fa9d5a Extracting 98.3kB
+ 4fbc56fa9d5a Extracting 98.3kB
+ 4fbc56fa9d5a Extracting 1.278MB
+ 4fbc56fa9d5a Extracting 1.278MB
+ 4fbc56fa9d5a Extracting 4.817MB
+ 4fbc56fa9d5a Extracting 4.817MB
+ 4fbc56fa9d5a Extracting 7.153MB
+ 4fbc56fa9d5a Extracting 7.153MB
+ 4fbc56fa9d5a Extracting 7.153MB
+ 4fbc56fa9d5a Extracting 7.153MB
+ 4fbc56fa9d5a Pull complete 0B
+ 4fbc56fa9d5a Pull complete 0B
+ bfa132712752 Extracting 2.279kB
+ bfa132712752 Extracting 2.279kB
+ bfa132712752 Extracting 2.279kB
+ bfa132712752 Extracting 2.279kB
+ bfa132712752 Pull complete 0B
+ bfa132712752 Pull complete 0B
+ 6e28a5aaf1e7 Extracting 1.574kB
+ 6e28a5aaf1e7 Extracting 1.574kB
+ 6e28a5aaf1e7 Extracting 1.574kB
+ 6e28a5aaf1e7 Extracting 1.574kB
+ 6e28a5aaf1e7 Pull complete 0B
+ 6e28a5aaf1e7 Pull complete 0B
+ Image apache/kafka:4.3.2 Pulled 
+ Image apache/kafka:4.3.2 Pulled 
+ Image ppls-tracing/order-service:0.1.0 Building 
+ Image ppls-tracing/notification-service:0.1.0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.11kB done
+#1 DONE 0.0s
+
+#2 [order-service internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.04kB done
+#2 DONE 0.0s
+
+#3 [notification-service internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.87kB done
+#3 DONE 0.0s
+
+#4 [order-service internal] load metadata for docker.io/library/node:24.23.0-trixie-slim
+#4 DONE 0.4s
+
+#5 [order-service internal] load .dockerignore
+#5 transferring context: 272B done
+#5 DONE 0.0s
+
+#6 [notification-service internal] load .dockerignore
+#6 transferring context: 272B done
+#6 DONE 0.0s
+
+#7 [order-service internal] load build context
+#7 transferring context: 167.31kB 0.0s done
+#7 DONE 0.1s
+
+#8 [order-service stage-1  1/11] FROM docker.io/library/node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143
+#8 resolve docker.io/library/node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 0.0s done
+#8 ...
+
+#9 [notification-service internal] load build context
+#9 transferring context: 176.19kB 0.0s done
+#9 DONE 0.1s
+
+#8 [order-service stage-1  1/11] FROM docker.io/library/node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143
+#8 sha256:b7a81c34e0327276fc20698a65deb323471ba49ac71f3da31f84dab35caedeac 6.77kB / 6.77kB done
+#8 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 17.83MB / 29.84MB 0.2s
+#8 sha256:7acf1ff1a58ff76dbf3ff5ee1185937e4c8229a2295e6898b85b3aed6a1d9dca 3.31kB / 3.31kB 0.1s done
+#8 sha256:51ac8d97188767bd54db29ef6de894352fae16908bac98a07b5b188ad5d19dd1 12.58MB / 51.31MB 0.2s
+#8 sha256:89fef5dd27eec4dd9140adccf7509ee0ea93257ec6a95b8547fad4fed6723fd9 1.72MB / 1.72MB 0.1s done
+#8 sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 5.18kB / 5.18kB done
+#8 sha256:efb444a6c8b45a1ebdd70974912147dc2be917714174f52334e236aa23c0e3a6 1.92kB / 1.92kB done
+#8 sha256:36f33a30c0bd0f9eeb1b2ab5be5cbceb56d8379b570339374db8bbce1cce8d8c 447B / 447B 0.2s
+#8 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 27.26MB / 29.84MB 0.3s
+#8 sha256:51ac8d97188767bd54db29ef6de894352fae16908bac98a07b5b188ad5d19dd1 23.07MB / 51.31MB 0.3s
+#8 sha256:89fef5dd27eec4dd9140adccf7509ee0ea93257ec6a95b8547fad4fed6723fd9 1.72MB / 1.72MB 0.1s done
+#8 sha256:36f33a30c0bd0f9eeb1b2ab5be5cbceb56d8379b570339374db8bbce1cce8d8c 447B / 447B 0.2s done
+#8 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.4s done
+#8 sha256:51ac8d97188767bd54db29ef6de894352fae16908bac98a07b5b188ad5d19dd1 42.99MB / 51.31MB 0.5s
+#8 sha256:36f33a30c0bd0f9eeb1b2ab5be5cbceb56d8379b570339374db8bbce1cce8d8c 447B / 447B 0.2s done
+#8 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.4s done
+#8 sha256:51ac8d97188767bd54db29ef6de894352fae16908bac98a07b5b188ad5d19dd1 51.31MB / 51.31MB 0.6s
+#8 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.1s
+#8 sha256:51ac8d97188767bd54db29ef6de894352fae16908bac98a07b5b188ad5d19dd1 51.31MB / 51.31MB 0.6s done
+#8 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 1.4s done
+#8 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 1.4s done
+#8 extracting sha256:7acf1ff1a58ff76dbf3ff5ee1185937e4c8229a2295e6898b85b3aed6a1d9dca done
+#8 extracting sha256:51ac8d97188767bd54db29ef6de894352fae16908bac98a07b5b188ad5d19dd1 0.1s
+#8 extracting sha256:51ac8d97188767bd54db29ef6de894352fae16908bac98a07b5b188ad5d19dd1 2.0s done
+#8 extracting sha256:89fef5dd27eec4dd9140adccf7509ee0ea93257ec6a95b8547fad4fed6723fd9 0.1s done
+#8 extracting sha256:89fef5dd27eec4dd9140adccf7509ee0ea93257ec6a95b8547fad4fed6723fd9 0.1s done
+#8 extracting sha256:36f33a30c0bd0f9eeb1b2ab5be5cbceb56d8379b570339374db8bbce1cce8d8c done
+#8 DONE 4.2s
+
+#10 [order-service stage-1  2/11] WORKDIR /app
+#10 DONE 0.5s
+
+#11 [order-service stage-1  3/11] COPY package.json package-lock.json .npmrc ./
+#11 DONE 0.1s
+
+#12 [order-service build  3/11] COPY package.json package-lock.json .npmrc tsconfig.base.json ./
+#12 DONE 0.1s
+
+#13 [order-service stage-1  4/11] COPY packages/shared/package.json packages/shared/
+#13 DONE 0.0s
+
+#14 [order-service build  4/11] COPY packages/shared/package.json packages/shared/
+#14 DONE 0.0s
+
+#15 [order-service stage-1  5/11] COPY services/order-service/package.json services/order-service/
+#15 DONE 0.0s
+
+#16 [order-service build  5/11] COPY services/order-service/package.json services/order-service/
+#16 DONE 0.0s
+
+#17 [order-service stage-1  6/11] COPY services/notification-service/package.json services/notification-service/
+#17 DONE 0.0s
+
+#18 [order-service build  6/11] COPY services/notification-service/package.json services/notification-service/
+#18 DONE 0.0s
+
+#19 [order-service stage-1  7/11] COPY scripts/package.json scripts/
+#19 DONE 0.0s
+
+#20 [notification-service stage-1  3/11] COPY package.json package-lock.json .npmrc ./
+#20 CACHED
+
+#21 [notification-service stage-1  5/11] COPY services/order-service/package.json services/order-service/
+#21 CACHED
+
+#22 [notification-service stage-1  7/11] COPY scripts/package.json scripts/
+#22 CACHED
+
+#23 [notification-service stage-1  4/11] COPY packages/shared/package.json packages/shared/
+#23 CACHED
+
+#24 [notification-service stage-1  6/11] COPY services/notification-service/package.json services/notification-service/
+#24 CACHED
+
+#25 [order-service build  7/11] COPY scripts/package.json scripts/
+#25 DONE 0.0s
+
+#26 [order-service build  8/11] RUN npm ci --workspace packages/shared --workspace services/order-service --include-workspace-root
+#26 ...
+
+#27 [notification-service build  7/11] COPY scripts/package.json scripts/
+#27 CACHED
+
+#28 [notification-service build  4/11] COPY packages/shared/package.json packages/shared/
+#28 CACHED
+
+#29 [notification-service build  3/11] COPY package.json package-lock.json .npmrc tsconfig.base.json ./
+#29 CACHED
+
+#30 [notification-service build  5/11] COPY services/order-service/package.json services/order-service/
+#30 CACHED
+
+#31 [notification-service build  6/11] COPY services/notification-service/package.json services/notification-service/
+#31 CACHED
+
+#32 [notification-service build  8/11] RUN npm ci --workspace packages/shared --workspace services/notification-service --include-workspace-root
+#32 ...
+
+#33 [notification-service stage-1  8/11] RUN npm ci --omit=dev --workspace packages/shared --workspace services/notification-service   && npm cache clean --force
+#33 ...
+
+#34 [order-service stage-1  8/11] RUN npm ci --omit=dev --workspace packages/shared --workspace services/order-service   && npm cache clean --force
+#34 ...
+
+#33 [notification-service stage-1  8/11] RUN npm ci --omit=dev --workspace packages/shared --workspace services/notification-service   && npm cache clean --force
+#33 16.86 
+#33 16.86 added 86 packages, and audited 89 packages in 16s
+#33 16.87 
+#33 16.87 5 packages are looking for funding
+#33 16.87   run `npm fund` for details
+#33 16.89 
+#33 16.89 1 high severity vulnerability
+#33 16.89 
+#33 16.89 To address all issues, run:
+#33 16.89   npm audit fix
+#33 16.89 
+#33 16.89 Run `npm audit` for details.
+#33 16.91 npm notice
+#33 16.91 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#33 16.91 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#33 16.91 npm notice To update run: npm install -g npm@12.2.3
+#33 16.91 npm notice
+#33 17.45 npm warn using --force Recommended protections disabled.
+#33 DONE 18.8s
+
+#34 [order-service stage-1  8/11] RUN npm ci --omit=dev --workspace packages/shared --workspace services/order-service   && npm cache clean --force
+#34 18.43 
+#34 18.43 added 149 packages, and audited 152 packages in 17s
+#34 18.43 
+#34 18.43 36 packages are looking for funding
+#34 18.43   run `npm fund` for details
+#34 18.47 
+#34 18.47 1 high severity vulnerability
+#34 18.47 
+#34 18.47 To address all issues, run:
+#34 18.47   npm audit fix
+#34 18.47 
+#34 18.47 Run `npm audit` for details.
+#34 18.48 npm notice
+#34 18.48 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#34 18.48 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#34 18.48 npm notice To update run: npm install -g npm@12.2.3
+#34 18.48 npm notice
+#34 18.88 npm warn using --force Recommended protections disabled.
+#34 DONE 19.9s
+
+#32 [notification-service build  8/11] RUN npm ci --workspace packages/shared --workspace services/notification-service --include-workspace-root
+#32 21.76 
+#32 21.76 added 184 packages, and audited 187 packages in 21s
+#32 21.76 
+#32 21.76 36 packages are looking for funding
+#32 21.76   run `npm fund` for details
+#32 21.79 
+#32 21.79 3 vulnerabilities (1 low, 1 high, 1 critical)
+#32 21.79 
+#32 21.79 To address all issues, run:
+#32 21.79   npm audit fix
+#32 21.79 
+#32 21.79 Run `npm audit` for details.
+#32 21.79 npm notice
+#32 21.79 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#32 21.79 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#32 21.79 npm notice To update run: npm install -g npm@12.2.3
+#32 21.79 npm notice
+#32 DONE 22.1s
+
+#26 [order-service build  8/11] RUN npm ci --workspace packages/shared --workspace services/order-service --include-workspace-root
+#26 ...
+
+#35 [notification-service build  9/11] COPY packages/shared/ packages/shared/
+#35 DONE 0.1s
+
+#36 [notification-service build 10/11] COPY services/notification-service/ services/notification-service/
+#36 DONE 0.0s
+
+#37 [notification-service build 11/11] RUN npx tsc -b services/notification-service
+#37 ...
+
+#26 [order-service build  8/11] RUN npm ci --workspace packages/shared --workspace services/order-service --include-workspace-root
+#26 22.62 
+#26 22.62 added 256 packages, and audited 259 packages in 22s
+#26 22.62 
+#26 22.62 67 packages are looking for funding
+#26 22.62   run `npm fund` for details
+#26 22.64 
+#26 22.64 3 vulnerabilities (1 low, 1 high, 1 critical)
+#26 22.64 
+#26 22.64 To address all issues, run:
+#26 22.64   npm audit fix
+#26 22.64 
+#26 22.64 Run `npm audit` for details.
+#26 22.64 npm notice
+#26 22.64 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#26 22.64 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#26 22.64 npm notice To update run: npm install -g npm@12.2.3
+#26 22.64 npm notice
+#26 DONE 22.8s
+
+#38 [order-service build  9/11] COPY packages/shared/ packages/shared/
+#38 DONE 0.1s
+
+#39 [order-service build 10/11] COPY services/order-service/ services/order-service/
+#39 DONE 0.1s
+
+#37 [notification-service build 11/11] RUN npx tsc -b services/notification-service
+#37 ...
+
+#40 [order-service build 11/11] RUN npx tsc -b services/order-service
+#40 ...
+
+#37 [notification-service build 11/11] RUN npx tsc -b services/notification-service
+#37 DONE 5.4s
+
+#41 [notification-service stage-1  9/11] COPY --from=build /app/packages/shared/dist packages/shared/dist
+#41 DONE 0.1s
+
+#42 [notification-service stage-1 10/11] COPY --from=build /app/services/notification-service/dist services/notification-service/dist
+#42 DONE 0.1s
+
+#40 [order-service build 11/11] RUN npx tsc -b services/order-service
+#40 ...
+
+#43 [notification-service stage-1 11/11] WORKDIR /app/services/notification-service
+#43 DONE 0.1s
+
+#44 [notification-service] exporting to image
+#44 exporting layers
+#44 ...
+
+#40 [order-service build 11/11] RUN npx tsc -b services/order-service
+#40 DONE 5.3s
+
+#45 [order-service stage-1  9/11] COPY --from=build /app/packages/shared/dist packages/shared/dist
+#45 DONE 0.1s
+
+#46 [order-service stage-1 10/11] COPY --from=build /app/services/order-service/dist services/order-service/dist
+#46 DONE 0.0s
+
+#44 [notification-service] exporting to image
+#44 ...
+
+#47 [order-service stage-1 11/11] WORKDIR /app/services/order-service
+#47 DONE 0.1s
+
+#48 [order-service] exporting to image
+#48 ...
+
+#44 [notification-service] exporting to image
+#44 exporting layers 3.0s done
+#44 writing image sha256:49901021767d476caedddb2a128454b7e65c263bd9c16b9006417bf0cca304f1 done
+#44 naming to docker.io/ppls-tracing/notification-service:0.1.0 done
+#44 DONE 3.0s
+
+#49 [notification-service] resolving provenance for metadata file
+#49 DONE 0.0s
+
+#48 [order-service] exporting to image
+#48 exporting layers 2.6s done
+#48 writing image sha256:5b59e3d4008d4856f414d16ce1d96b788ea1c93954098dc809c9c4baaf7b606d done
+#48 naming to docker.io/ppls-tracing/order-service:0.1.0 done
+#48 DONE 2.6s
+
+#50 [order-service] resolving provenance for metadata file
+#50 DONE 0.0s
+ Image ppls-tracing/notification-service:0.1.0 Built 
+ Image ppls-tracing/order-service:0.1.0 Built 
+ Network ppls-tracing_default Creating 
+ Network ppls-tracing_default Created 
+ Container ppls-tracing-jaeger-1 Creating 
+ Container ppls-tracing-kafka-1 Creating 
+ Container ppls-tracing-jaeger-1 Created 
+ Container ppls-tracing-kafka-1 Created 
+ Container ppls-tracing-kafka-init-1 Creating 
+ Container ppls-tracing-kafka-init-1 Created 
+ Container ppls-tracing-order-service-1 Creating 
+ Container ppls-tracing-notification-service-1 Creating 
+ Container ppls-tracing-order-service-1 Created 
+ Container ppls-tracing-notification-service-1 Created 
+ Container ppls-tracing-jaeger-1 Starting 
+ Container ppls-tracing-kafka-1 Starting 
+ Container ppls-tracing-jaeger-1 Started 
+ Container ppls-tracing-kafka-1 Started 
+ Container ppls-tracing-kafka-1 Waiting 
+ Container ppls-tracing-kafka-1 Healthy 
+ Container ppls-tracing-kafka-init-1 Starting 
+ Container ppls-tracing-kafka-init-1 Started 
+ Container ppls-tracing-kafka-init-1 Waiting 
+ Container ppls-tracing-kafka-init-1 Exited 
+ Container ppls-tracing-order-service-1 Starting 
+ Container ppls-tracing-notification-service-1 Starting 
+ Container ppls-tracing-order-service-1 Started 
+ Container ppls-tracing-notification-service-1 Started 
+[setup-ec2] 2026-12-08T23:41:36Z waiting for the Order Service (timeout 300s)
+SERVICE                STATUS
+jaeger                 Up 26 seconds
+kafka                  Up 26 seconds (healthy)
+notification-service   Up 3 seconds
+order-service          Up 3 seconds (health: starting)
+[setup-ec2] 2026-12-08T23:41:39Z deployment ready
+
+  Order Service : http://54.90.203.166:5000/orders   (health: /healthz)
+  Jaeger UI     : http://54.90.203.166:16686
+  Verify A + E  : bash /opt/ppls-observability-tracing/deploy/verify-ec2.sh
+  Logs          : cd /opt/ppls-observability-tracing && docker compose -f infra/docker-compose.yml logs -f notification-service
+
+
+real	2m40.142s
+user	0m57.361s
+sys	0m4.788s

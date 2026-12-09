@@ -1,0 +1,376 @@
+{
+  "result": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "deployment.environment.name",
+              "value": {
+                "stringValue": "aws"
+              }
+            },
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "order-service"
+              }
+            },
+            {
+              "key": "service.version",
+              "value": {
+                "stringValue": "0.1.0"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "nodejs"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "3.1.1"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "order-service",
+              "version": "0.1.0"
+            },
+            "spans": [
+              {
+                "traceId": "d01b9fadca704951ffca31cbdb2d97dd",
+                "spanId": "d5ab4de2485e6a8d",
+                "parentSpanId": "b47026bab2aba03c",
+                "flags": 257,
+                "name": "publish_order_created",
+                "kind": 4,
+                "startTimeUnixNano": "1796773307502000000",
+                "endTimeUnixNano": "1796773307511070541",
+                "attributes": [
+                  {
+                    "key": "kafka.message.key",
+                    "value": {
+                      "stringValue": "ORD-E2-234147"
+                    }
+                  },
+                  {
+                    "key": "kafka.offset",
+                    "value": {
+                      "intValue": "0"
+                    }
+                  },
+                  {
+                    "key": "messaging.destination.name",
+                    "value": {
+                      "stringValue": "orders.created"
+                    }
+                  },
+                  {
+                    "key": "messaging.destination.partition.id",
+                    "value": {
+                      "stringValue": "0"
+                    }
+                  },
+                  {
+                    "key": "messaging.operation.name",
+                    "value": {
+                      "stringValue": "send"
+                    }
+                  },
+                  {
+                    "key": "messaging.operation.type",
+                    "value": {
+                      "stringValue": "send"
+                    }
+                  },
+                  {
+                    "key": "messaging.system",
+                    "value": {
+                      "stringValue": "kafka"
+                    }
+                  }
+                ],
+                "status": {}
+              },
+              {
+                "traceId": "d01b9fadca704951ffca31cbdb2d97dd",
+                "spanId": "b47026bab2aba03c",
+                "flags": 257,
+                "name": "POST /orders",
+                "kind": 2,
+                "startTimeUnixNano": "1796773307501000000",
+                "endTimeUnixNano": "1796773307512380859",
+                "attributes": [
+                  {
+                    "key": "http.request.method",
+                    "value": {
+                      "stringValue": "POST"
+                    }
+                  },
+                  {
+                    "key": "http.response.status_code",
+                    "value": {
+                      "intValue": "202"
+                    }
+                  },
+                  {
+                    "key": "http.route",
+                    "value": {
+                      "stringValue": "/orders"
+                    }
+                  },
+                  {
+                    "key": "order.id",
+                    "value": {
+                      "stringValue": "ORD-E2-234147"
+                    }
+                  },
+                  {
+                    "key": "url.path",
+                    "value": {
+                      "stringValue": "/orders"
+                    }
+                  }
+                ],
+                "status": {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "deployment.environment.name",
+              "value": {
+                "stringValue": "aws"
+              }
+            },
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "notification-service"
+              }
+            },
+            {
+              "key": "service.version",
+              "value": {
+                "stringValue": "0.1.0"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "nodejs"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "3.1.1"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "notification-service",
+              "version": "0.1.0"
+            },
+            "spans": [
+              {
+                "traceId": "d01b9fadca704951ffca31cbdb2d97dd",
+                "spanId": "bcf96b04c527832e",
+                "parentSpanId": "d00a0d7beedd0252",
+                "flags": 257,
+                "name": "publish_order_dlq",
+                "kind": 4,
+                "startTimeUnixNano": "1796773307760000000",
+                "endTimeUnixNano": "1796773307771387670",
+                "attributes": [
+                  {
+                    "key": "error.type",
+                    "value": {
+                      "stringValue": "ValidationError"
+                    }
+                  },
+                  {
+                    "key": "kafka.message.key",
+                    "value": {
+                      "stringValue": "ORD-E2-234147"
+                    }
+                  },
+                  {
+                    "key": "kafka.offset",
+                    "value": {
+                      "intValue": "1"
+                    }
+                  },
+                  {
+                    "key": "messaging.destination.name",
+                    "value": {
+                      "stringValue": "orders.created.dlq"
+                    }
+                  },
+                  {
+                    "key": "messaging.destination.partition.id",
+                    "value": {
+                      "stringValue": "0"
+                    }
+                  },
+                  {
+                    "key": "messaging.operation.name",
+                    "value": {
+                      "stringValue": "send"
+                    }
+                  },
+                  {
+                    "key": "messaging.operation.type",
+                    "value": {
+                      "stringValue": "send"
+                    }
+                  },
+                  {
+                    "key": "messaging.system",
+                    "value": {
+                      "stringValue": "kafka"
+                    }
+                  }
+                ],
+                "status": {}
+              },
+              {
+                "traceId": "d01b9fadca704951ffca31cbdb2d97dd",
+                "spanId": "d00a0d7beedd0252",
+                "parentSpanId": "d5ab4de2485e6a8d",
+                "flags": 769,
+                "name": "process_notification",
+                "kind": 5,
+                "startTimeUnixNano": "1796773307759000000",
+                "endTimeUnixNano": "1796773307772818622",
+                "attributes": [
+                  {
+                    "key": "app.queue_delay_ms",
+                    "value": {
+                      "intValue": "257"
+                    }
+                  },
+                  {
+                    "key": "error.type",
+                    "value": {
+                      "stringValue": "ValidationError"
+                    }
+                  },
+                  {
+                    "key": "kafka.message.key",
+                    "value": {
+                      "stringValue": "ORD-E2-234147"
+                    }
+                  },
+                  {
+                    "key": "kafka.offset",
+                    "value": {
+                      "intValue": "0"
+                    }
+                  },
+                  {
+                    "key": "messaging.consumer.group.name",
+                    "value": {
+                      "stringValue": "notification-service"
+                    }
+                  },
+                  {
+                    "key": "messaging.destination.name",
+                    "value": {
+                      "stringValue": "orders.created"
+                    }
+                  },
+                  {
+                    "key": "messaging.destination.partition.id",
+                    "value": {
+                      "stringValue": "0"
+                    }
+                  },
+                  {
+                    "key": "messaging.operation.name",
+                    "value": {
+                      "stringValue": "process"
+                    }
+                  },
+                  {
+                    "key": "messaging.operation.type",
+                    "value": {
+                      "stringValue": "process"
+                    }
+                  },
+                  {
+                    "key": "messaging.system",
+                    "value": {
+                      "stringValue": "kafka"
+                    }
+                  },
+                  {
+                    "key": "order.id",
+                    "value": {
+                      "stringValue": "ORD-E2-234147"
+                    }
+                  }
+                ],
+                "events": [
+                  {
+                    "timeUnixNano": "1796773307759266751",
+                    "name": "exception",
+                    "attributes": [
+                      {
+                        "key": "exception.message",
+                        "value": {
+                          "stringValue": "item must be a non-empty string"
+                        }
+                      },
+                      {
+                        "key": "exception.stacktrace",
+                        "value": {
+                          "stringValue": "ValidationError: item must be a non-empty string\n    at validateOrderEvent (file:///app/services/notification-service/dist/processing.js:49:15)\n    at file:///app/services/notification-service/dist/consumer.js:62:59\n    at AsyncLocalStorage.run (node:internal/async_local_storage/async_context_frame:66:14)\n    at AsyncLocalStorageContextManager.with (file:///app/node_modules/@opentelemetry/context-async-hooks/dist/AsyncLocalStorageContextManager.mjs:45:34)\n    at ContextAPI.with (file:///app/node_modules/@opentelemetry/api/dist/api/context.mjs:46:40)\n    at Tracer$1.startActiveSpan (file:///app/node_modules/@opentelemetry/sdk-trace/dist/Tracer.mjs:119:26)\n    at Object.eachMessage (file:///app/services/notification-service/dist/consumer.js:37:22)\n    at #messageProcessor (/app/node_modules/@confluentinc/kafka-javascript/lib/kafkajs/_consumer.js:1654:20)\n    at #worker (/app/node_modules/@confluentinc/kafka-javascript/lib/kafkajs/_consumer.js:1853:23)\n    at async Promise.allSettled (index 0)"
+                        }
+                      },
+                      {
+                        "key": "exception.type",
+                        "value": {
+                          "stringValue": "ValidationError"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "message": "item must be a non-empty string",
+                  "code": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

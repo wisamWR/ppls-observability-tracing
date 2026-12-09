@@ -1,10 +1,9 @@
-ec2-user adm wheel systemd-journal docker
 == Sending orders to http://localhost:5000
-A  (valid)          trace_id=74cded14ba831c2ff1ceba7fdbedf121
-E1 (amount -1)     trace_id=daf446fe387f7223e9ff7c16ec72a47b
-E2 (without item)  trace_id=b333ebe93a326abbfd7e7ce8c00a5c0e
+A  (valid)          trace_id=99c6029c663a1bca40fc497eb61cd121
+E1 (amount -1)     trace_id=35369f4597310e2868ba47953ff77f80
+E2 (without item)  trace_id=d01b9fadca704951ffca31cbdb2d97dd
 
-== Scenario A: http://localhost:16686/trace/74cded14ba831c2ff1ceba7fdbedf121
+== Scenario A: http://localhost:16686/trace/99c6029c663a1bca40fc497eb61cd121
 SPAN                   KIND      SERVICE               STATUS  PARENT                 EXCEPTIONS
 POST /orders           SERVER    order-service         UNSET   -                      0
 publish_order_created  PRODUCER  order-service         UNSET   POST /orders           0
@@ -14,7 +13,7 @@ PASS  A: POST /orders is the SERVER root
 PASS  A: publish_order_created is a child of POST /orders
 PASS  A: process_notification is a child of publish_order_created
 
-== Scenario E: http://localhost:16686/trace/daf446fe387f7223e9ff7c16ec72a47b
+== Scenario E: http://localhost:16686/trace/35369f4597310e2868ba47953ff77f80
 SPAN                   KIND      SERVICE               STATUS  PARENT                 EXCEPTIONS
 publish_order_created  PRODUCER  order-service         UNSET   POST /orders           0
 POST /orders           SERVER    order-service         UNSET   -                      0
@@ -24,7 +23,7 @@ PASS  E: process_notification is ERROR
 PASS  E: process_notification has an exception event
 PASS  E: publish_order_dlq is a child of process_notification
 
-== Scenario E: http://localhost:16686/trace/b333ebe93a326abbfd7e7ce8c00a5c0e
+== Scenario E: http://localhost:16686/trace/d01b9fadca704951ffca31cbdb2d97dd
 SPAN                   KIND      SERVICE               STATUS  PARENT                 EXCEPTIONS
 POST /orders           SERVER    order-service         UNSET   -                      0
 publish_order_created  PRODUCER  order-service         UNSET   POST /orders           0
@@ -35,21 +34,17 @@ PASS  E: process_notification has an exception event
 PASS  E: publish_order_dlq is a child of process_notification
 
 == Notification Service logs (trace_id correlation)
-{"level":"info","trace_id":"74cded14ba831c2ff1ceba7fdbedf121","span_id":"a8b4ccd7e9de4d4c","order_id":"ORD-A-141907","err":null,"msg":"Notification processed successfully"}
-{"level":"error","trace_id":"daf446fe387f7223e9ff7c16ec72a47b","span_id":"ad42d4065ee21660","order_id":"ORD-E1-141907","err":"amount must be greater than 0","msg":"Failed to process notification, message moved to DLQ"}
-{"level":"info","trace_id":"daf446fe387f7223e9ff7c16ec72a47b","span_id":"ad42d4065ee21660","order_id":"ORD-E1-141907","err":null,"msg":"Message published to DLQ and offset committed"}
-{"level":"error","trace_id":"b333ebe93a326abbfd7e7ce8c00a5c0e","span_id":"c33a3ff994117850","order_id":"ORD-E2-141907","err":"item must be a non-empty string","msg":"Failed to process notification, message moved to DLQ"}
-{"level":"info","trace_id":"b333ebe93a326abbfd7e7ce8c00a5c0e","span_id":"c33a3ff994117850","order_id":"ORD-E2-141907","err":null,"msg":"Message published to DLQ and offset committed"}
+{"level":"info","trace_id":"99c6029c663a1bca40fc497eb61cd121","span_id":"d3872f69c9fec803","order_id":"ORD-A-234147","err":null,"msg":"Notification processed successfully"}
+{"level":"error","trace_id":"35369f4597310e2868ba47953ff77f80","span_id":"b21fea62d0479e68","order_id":"ORD-E1-234147","err":"amount must be greater than 0","msg":"Failed to process notification, message moved to DLQ"}
+{"level":"info","trace_id":"35369f4597310e2868ba47953ff77f80","span_id":"b21fea62d0479e68","order_id":"ORD-E1-234147","err":null,"msg":"Message published to DLQ and offset committed"}
+{"level":"error","trace_id":"d01b9fadca704951ffca31cbdb2d97dd","span_id":"d00a0d7beedd0252","order_id":"ORD-E2-234147","err":"item must be a non-empty string","msg":"Failed to process notification, message moved to DLQ"}
+{"level":"info","trace_id":"d01b9fadca704951ffca31cbdb2d97dd","span_id":"d00a0d7beedd0252","order_id":"ORD-E2-234147","err":null,"msg":"Message published to DLQ and offset committed"}
 PASS  G: log trace_id of A equals the Jaeger trace ID
 PASS  E: error logs carry the Jaeger trace IDs
 
 == DLQ (orders.created.dlq) records of this run
-Offset:0	traceparent:00-daf446fe387f7223e9ff7c16ec72a47b-40c113667f5268c2-01,x-error-type:ValidationError,x-error-message:amount must be greater than 0,x-original-topic:orders.created,x-original-partition:2,x-original-offset:1,x-failed-at:2026-12-06T14:19:07.727Z	ORD-E1-141907	{"order_id":"ORD-E1-141907","item":"Buku Diktat Scalable","amount":-1}
-Offset:1	traceparent:00-b333ebe93a326abbfd7e7ce8c00a5c0e-8ea32fb3e309ebf3-01,x-error-type:ValidationError,x-error-message:item must be a non-empty string,x-original-topic:orders.created,x-original-partition:0,x-original-offset:0,x-failed-at:2026-12-06T14:19:07.755Z	ORD-E2-141907	{"order_id":"ORD-E2-141907","amount":50000}
+Offset:0	traceparent:00-35369f4597310e2868ba47953ff77f80-7a54d2301794637b-01,x-error-type:ValidationError,x-error-message:amount must be greater than 0,x-original-topic:orders.created,x-original-partition:2,x-original-offset:1,x-failed-at:2026-12-08T23:41:47.736Z	ORD-E1-234147	{"order_id":"ORD-E1-234147","item":"Buku Diktat Scalable","amount":-1}
+Offset:1	traceparent:00-d01b9fadca704951ffca31cbdb2d97dd-bcf96b04c527832e-01,x-error-type:ValidationError,x-error-message:item must be a non-empty string,x-original-topic:orders.created,x-original-partition:0,x-original-offset:0,x-failed-at:2026-12-08T23:41:47.760Z	ORD-E2-234147	{"order_id":"ORD-E2-234147","amount":50000}
 PASS  E: both failed orders are in the DLQ with traceparent and x-error-* headers
 
 All checks passed.
-exit=0
-               total        used        free      shared  buff/cache   available
-Mem:           1.9Gi       828Mi       166Mi       0.0Ki       914Mi       899Mi
-Swap:          2.0Gi       0.0Ki       2.0Gi
